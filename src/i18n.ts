@@ -4,7 +4,14 @@ export type Lang = 'en' | 'bm';
 
 /** English originals are in the markup; BM here. Key = data-i18n attribute. */
 export const STRINGS: Record<Lang, Record<string, string>> = {
-  en: {},
+  /* The markup holds the display default; `en`/`bm` entries override it
+     so both languages are fully covered in both switch directions. */
+  en: {
+    brandMotto: 'Menyusuri Rel, Menyingkap Warisan',
+    heroTitle: 'Menyusuri Rel,<br>Menyingkap <span class="grad">Warisan.</span>',
+    heroSub: 'Every stop tells a story. Discover Johor\'s <b style="color:var(--gold)">heritage, culture and local flavours</b> through your ETS journey — the first journey designer built around <b style="color:var(--gold)">dwell time</b>, turning free hours between rides into real discoveries along the line.',
+    footerMotto: 'Menyusuri Rel, Menyingkap Warisan.',
+  },
   bm: {
     /* nav */
     rolePublic: 'Awam',
@@ -13,8 +20,9 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     navLogin: 'Log Masuk',
     navLogout: 'Log Keluar',
     brandTag: '· <b>Jelajah Seluruh Johor</b>',
-    heroTitle: 'Johor tidak berakhir<br>di hadapan bandar <span class="grad">ini.</span>',
-    heroSub: 'Dari Johor Bahru hingga Gemas — <b style="color:var(--gold)">Jelajah Seluruh Johor</b>. Pereka perjalanan AI pertama yang dibina berdasarkan <b style="color:var(--gold)">masa lapang</b> — menukar jam-jam kosong antara perjalanan ETS, lawatan hospital dan mesyuarat kepada perbelanjaan sebenar di pengendali kecil yang disahkan di sepanjang laluan.',
+    brandMotto: 'Menyusuri Rel, Menyingkap Warisan',
+    heroTitle: 'Menyusuri Rel,<br>Menyingkap <span class="grad">Warisan.</span>',
+    heroSub: 'Setiap persinggahan, sebuah cerita. Kenali keunikan <b style="color:var(--gold)">budaya, warisan dan citarasa Johor</b> melalui perjalanan ETS anda — pereka perjalanan pertama yang dibina berdasarkan <b style="color:var(--gold)">masa lapang</b>, menjadikan jam-jam kosong antara perjalanan sebagai penemuan sebenar di sepanjang laluan.',
     statTowns: 'Bandar di sepanjang laluan ETS',
     statOps: 'Pengendali kecil yang disahkan',
     statRouted: 'RM disalurkan ke pengendali luar bandar',
@@ -22,6 +30,7 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     heroCta1: '✦ Reka perjalanan saya',
     heroCta2: 'Terokai laluan ↓',
     statNote: 'Angka perintis ilustratif (data demo) — bukan statistik rasmi.',
+    footerMotto: 'Menyusuri Rel, Menyingkap Warisan.',
     hintRail: '👆 Ketik sebuah stesen untuk melihat apa yang tersembunyi di sana — kereta api akan membawa anda',
     secLine: 'Laluan',
     secLineT: 'Satu laluan keretapi. Lapan dunia tersembunyi.',

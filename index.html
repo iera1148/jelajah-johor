@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jelajah Johor — AI Journey Designer</title>
+<title>Jelajah Johor — Menyusuri Rel, Menyingkap Warisan</title>
+<link rel="icon" type="image/svg+xml" href="public/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="dist/css/jelajah.css">
@@ -15,7 +16,7 @@
 <div class="wrap">
   <header>
     <div class="nav">
-      <div class="brand"><div class="crown">👑</div> Jelajah Johor <span class="tag" data-i18n="brandTag">· <b>Jelajah Seluruh Johor</b></span></div>
+      <div class="brand jj-brand"><span class="jj-logo" data-logo></span> <div class="brand-txt">Jelajah Johor <span class="brand-motto" data-i18n="brandMotto">Menyusuri Rel, Menyingkap Warisan</span></div> <span class="tag" data-i18n="brandTag">· <b>Jelajah Seluruh Johor</b></span></div>
       <button class="lang" id="themeBtn" onclick="toggleTheme()" title="Dark / Light mode">🌙</button>
       <button class="lang" id="langBtn" onclick="toggleLang()">🌐 EN</button>
       <div class="roles" id="roles">
@@ -26,8 +27,8 @@
       <button class="lang" id="userBtn" onclick="showLogin()" data-i18n="navLogin">Login</button>
     </div>
     <div class="h-badge"><span class="pulse"></span> PROBLEM STATEMENT 4 · TOURISM, HOSPITALITY &amp; MICE</div>
-    <h1 data-i18n="heroTitle">Johor doesn't end<br>where the city <span class="grad">does.</span></h1>
-    <p class="sub" data-i18n="heroSub">Dari Johor Bahru hingga Gemas — <b style="color:var(--gold)">Jelajah Seluruh Johor</b>. The first AI journey designer built around <b style="color:var(--gold)">dwell time</b>, turning free hours between ETS rides, hospital visits and meetings into real spending at verified small operators along the line.</p>
+    <h1 data-i18n="heroTitle">Menyusuri Rel,<br>Menyingkap <span class="grad">Warisan.</span></h1>
+    <p class="sub" data-i18n="heroSub">Every stop tells a story. Discover Johor's <b style="color:var(--gold)">heritage, culture and local flavours</b> through your ETS journey — the first journey designer built around <b style="color:var(--gold)">dwell time</b>, turning free hours between rides into real discoveries along the line.</p>
     <div class="hero-cta">
       <button class="cta cta-primary" onclick="document.getElementById('nlInput')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('nlInput')?.focus(),600)" data-i18n="heroCta1">✦ Design my journey</button>
       <a class="cta cta-ghost" href="#sec-ops" data-i18n="heroCta2">Explore the line ↓</a>
@@ -80,7 +81,7 @@
         <div id="depList" style="margin-top:8px"></div>
       </div>
       <div class="passport">
-        <h4>🛂 Jelajah Passport <span class="vb" style="margin-left:auto">Beta</span></h4>
+        <h4><span class="jj-logo sm" data-logo></span> <span data-i18n="passTitle">🛂 Jelajah Passport</span> <span class="vb" style="margin-left:auto">Beta</span></h4>
         <div class="ring" id="passRing" style="--p:0"><div class="rv"><b id="passCount">0/7</b><span>STATIONS</span></div></div>
         <div class="stamprow" id="stampRow"></div>
         <div class="ps" id="passMsg" data-i18n="passMsg">Collect a stamp at every station you explore — unlock rural operator discounts at 5 stamps.</div>
@@ -151,7 +152,7 @@
   <!-- ========== GOVERNMENT DASHBOARD ========== -->
   <!-- ========== GOVERNMENT WORKSPACE ========== -->
   <div class="appbar" id="appbar-gov">
-    <div class="abrand"><div class="crown">👑</div> Jelajah Johor</div>
+    <div class="abrand jj-brand"><span class="jj-logo sm" data-logo></span> Jelajah Johor</div>
     <span class="wtitle">GOVERNMENT WORKSPACE</span>
     <div class="spacer"></div>
     <div class="awho"><div class="avt">G</div> <span id="govWho">Tourism Johor Officer</span></div>
@@ -286,7 +287,7 @@
   <!-- ========== BUSINESS OWNER DASHBOARD ========== -->
   <!-- ========== BUSINESS WORKSPACE ========== -->
   <div class="appbar" id="appbar-biz">
-    <div class="abrand"><div class="crown">👑</div> Jelajah Johor</div>
+    <div class="abrand jj-brand"><span class="jj-logo sm" data-logo></span> Jelajah Johor</div>
     <span class="wtitle">BUSINESS WORKSPACE</span>
     <div class="spacer"></div>
     <div class="awho"><div class="avt">W</div> <span id="bizWho">Warung Kak Pah</span></div>
@@ -404,8 +405,9 @@
   </section>
 
   <footer>
+    <span class="jj-logo lg" data-logo style="display:flex; margin:0 auto 10px"></span>
     <b>Jelajah Johor</b> · Johor Innovation Challenge — Problem Statement 4: Connecting visitors in Johor<br>
-    Discover Johor by dwell time, not destination.<br>
+    <span class="footer-motto" data-i18n="footerMotto">Menyusuri Rel, Menyingkap Warisan.</span><br>
     <span style="font-size:11px; display:block; margin-top:8px" data-i18n="footerNote">Demonstration prototype: bookings, feeds and statistics shown are simulated demo data. Not an official Tourism Johor or government product, and not endorsed by any government agency.</span>
   </footer>
 </div>
@@ -415,6 +417,7 @@
   <div class="authcard">
     <button class="authx" onclick="closeAuth()">✕</button>
     <div id="loginPane">
+      <div class="jj-logo lg" data-logo style="display:flex; margin:0 auto 14px"></div>
       <h3 data-i18n="loginTitle">Login</h3>
       <p class="as" data-i18n="loginSub">Government &amp; Business Owner access. Public users don't need an account.</p>
       <div class="autherr" id="authErr"></div>

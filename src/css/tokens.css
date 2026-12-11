@@ -1,39 +1,56 @@
 /* ============================================================
-   JELAJAH JOHOR — DESIGN TOKENS  (v3, ui-ux-redesign)
-   Heritage daylight system: ivory parchment, royal gold, maroon.
-   Inspired by Johor's royal colours (royal gold), songket weave
-   (parchment surfaces) and batik craft (accent details).
-   Night mode overrides via body.night. Role themes via
-   body.gov-theme / body.biz-theme.
+   JELAJAH JOHOR — DESIGN TOKENS  (v4, heritage identity)
+   "Menyusuri Rel, Menyingkap Warisan"
+   Traditional in Identity, Modern in Usability.
+
+   Palette rooted in Johor's state identity:
+   - Johor Royal Navy   #142B46  (navigation, headings, primary UI)
+   - Johor Heritage Red #7D2535  (primary actions, accents)
+   - Heritage Cream     #F8F3E7  (light-mode canvas)
+   - Antique Gold       #B89A5E  (heritage borders, decorative detail)
+   Supporting: wood brown, forest green, warm white.
+
+   Night mode overrides via body.night.
+   Role themes via body.gov-theme / body.biz-theme.
 
    IMPORTANT: other files reference these variable names —
    keep every existing name stable, only tune values or add.
    ============================================================ */
 
 :root {
+  /* heritage brand constants (theme-independent) */
+  --johor-navy: #142B46;
+  --johor-red: #7D2535;
+  --johor-cream: #F8F3E7;
+  --johor-gold: #B89A5E;
+  --wood-brown: #594437;
+  --forest-green: #354F3E;
+  --warm-white: #FFFDF8;
+
   /* surfaces */
-  --bg: #f4ecd7;
-  --bg2: #fdfaf1;
-  --card: #fffdf6;
-  --card2: #f5ecD4;
-  --line: #e3d6b3;
-  --line-strong: #d3c193;
+  --bg: var(--johor-cream);
+  --bg2: var(--warm-white);
+  --card: var(--warm-white);
+  --card2: #f2ebdb;
+  --line: #e4dbc6;
+  --line-strong: #c9b98e;
 
   /* text */
-  --ink: #2e2317;
-  --ink-soft: #54452e;
-  --muted: #7c6e52;
+  --ink: #2b2114;
+  --ink-soft: #55452f;
+  --muted: #7d6e52;
 
   /* brand accents */
-  --acc: #8a2b2b;        /* Johor maroon — primary actions */
-  --acc2: #a84040;
-  --gold: #b8860b;       /* royal gold */
-  --gold-bright: #d4a531;
-  --pink: #a84e6e;
-  --green: #3d7a50;
-  --red: #b04646;
-  --maroon: #8a2b2b;
-  --songket: #eaddb7;
+  --acc: var(--johor-red);        /* heritage red — primary actions */
+  --acc2: #94364a;
+  --gold: var(--johor-gold);      /* antique gold */
+  --gold-bright: #caa968;
+  --navy: var(--johor-navy);
+  --pink: #9c4f63;
+  --green: var(--forest-green);
+  --red: #a63a44;
+  --maroon: var(--johor-red);
+  --songket: #e7dcbc;
 
   /* typography */
   --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -46,13 +63,13 @@
   --gap: 16px;
 
   /* elevation (warm-tinted, never grey) */
-  --shadow-sm: 0 1px 3px rgba(122, 96, 48, 0.10);
-  --shadow: 0 3px 14px rgba(122, 96, 48, 0.10);
-  --shadow-hover: 0 14px 36px rgba(122, 96, 48, 0.18);
-  --shadow-modal: 0 30px 80px rgba(84, 60, 24, 0.32);
+  --shadow-sm: 0 1px 3px rgba(89, 68, 55, 0.10);
+  --shadow: 0 3px 14px rgba(89, 68, 55, 0.10);
+  --shadow-hover: 0 14px 36px rgba(89, 68, 55, 0.18);
+  --shadow-modal: 0 30px 80px rgba(60, 44, 26, 0.32);
 
   /* focus ring */
-  --ring: 0 0 0 3px rgba(184, 134, 11, 0.35);
+  --ring: 0 0 0 3px rgba(184, 154, 94, 0.45);
 
   /* motion */
   --ease: cubic-bezier(.45, .05, .35, 1);
@@ -60,37 +77,47 @@
   --t-med: .25s var(--ease);
 }
 
-/* ---------- night mode: deep indigo night over warm gold ---------- */
+/* ---------- night mode: navy night over antique gold ---------- */
 body.night {
-  --bg: #0b0e1c;
-  --bg2: #121829;
-  --card: rgba(234, 221, 183, 0.055);
-  --card2: rgba(234, 221, 183, 0.10);
-  --line: rgba(234, 221, 183, 0.16);
-  --line-strong: rgba(234, 221, 183, 0.26);
-  --ink: #f5eeda;
-  --ink-soft: #d8cdb0;
-  --muted: #a99f83;
-  --acc: #d4a531;
-  --acc2: #e0b84f;
-  --gold: #e5b83a;
-  --gold-bright: #f2c94f;
+  --bg: #0c1524;            /* deep Johor navy */
+  --bg2: #101c30;
+  --card: rgba(184, 154, 94, 0.07);
+  --card2: rgba(184, 154, 94, 0.12);
+  --line: rgba(184, 154, 94, 0.20);
+  --line-strong: rgba(184, 154, 94, 0.34);
+  --ink: #f3ecd9;
+  --ink-soft: #ddd2b6;
+  --muted: #a89c7e;
+  --acc: #c05568;           /* heritage red, lifted for dark bg */
+  --acc2: #d06a7c;
+  --gold: #c9ab6c;
+  --gold-bright: #dbbe7f;
+  --navy: #8fb0d8;          /* navy text accent readable on dark */
   --pink: #c96a7e;
-  --green: #5fae7c;
-  --red: #c25a5a;
+  --green: #6fa383;
+  --red: #d07070;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 14px 36px rgba(0, 0, 0, 0.5);
   --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.6);
-  --ring: 0 0 0 3px rgba(229, 184, 58, 0.4);
+  --ring: 0 0 0 3px rgba(201, 171, 108, 0.45);
 }
 
-/* workspace role themes (keep daylight base) */
+/* workspace role themes */
 body.appmode.gov-theme {
-  --acc: #8a2b2b;
-  --acc2: #b04646;
+  --acc: var(--johor-navy);
+  --acc2: #27436a;
+  --gold: var(--johor-gold);
+}
+body.night.appmode.gov-theme {
+  --acc: #8fb0d8;
+  --acc2: #a9c2e0;
 }
 body.appmode.biz-theme {
-  --acc: #3d7a50;
-  --acc2: #55966a;
+  --acc: var(--forest-green);
+  --acc2: #476652;
+}
+body.night.appmode.biz-theme {
+  --acc: #7fb596;
+  --acc2: #97c7ab;
 }

@@ -6,6 +6,7 @@ import { countUp, initReveal, initProgressBar } from './ui/dom.js';
 import { bootConcierge, initDeps, initFeed, renderPassport, renderGov, renderBiz, simImpact } from './ui/features.js';
 import { buildRailMap, startTrainIdle } from './ui/railmap.js';
 import { renderOperators } from './ui/app.js';
+import { logoSvg } from './ui/logo.js';
 import './ui/app.js';
 
 /* ---------- boot ---------- */
@@ -13,6 +14,10 @@ function boot(): void {
   initTheme();
   initLang();
   initProgressBar();
+  // original Jelajah Johor project logo — header, footer, passport, dashboards, auth
+  document.querySelectorAll<HTMLElement>('[data-logo]').forEach(slot => { slot.innerHTML = logoSvg(); });
+  const waAvatar = document.querySelector('.ph-head .av');
+  if (waAvatar) waAvatar.innerHTML = logoSvg();
   initReveal('section > .sec-tag, .stat, .icard, .ocard, .panel, .depboard, .passport');
 
   // hero counters

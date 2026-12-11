@@ -85,7 +85,11 @@ function showStationPopup(
       ? `${here.length} verified operator${here.length > 1 ? 's' : ''} — ${here.slice(0, 2).map(o => o.name).join(', ')}${here.length > 2 ? ` +${here.length - 2} more` : ''}`
       : 'No verified operators here yet'}</div>
     <button class="btn-primary stp-more">More details</button>`;
-  document.querySelector('.rail')?.appendChild(pop);
+  // On mobile the rail panel is a horizontal scroll container (and creates a
+  // containing block for fixed children), so the popup is appended to body there.
+  const mobile = window.matchMedia('(max-width: 640px)').matches;
+  (mobile ? document.body : document.querySelector('.rail'))?.appendChild(pop);
+  if (mobile) pop.classList.add('stp-fixed');
   pop.querySelector('.authx')?.addEventListener('click', () => pop.remove());
   pop.querySelector('.stp-more')?.addEventListener('click', () => {
     pop.remove();

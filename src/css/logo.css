@@ -1,0 +1,15 @@
+/* ============================================================
+   JELAJAH JOHOR — ORIGINAL PROJECT LOGO (inline SVG)
+   Original artwork for this project. It deliberately does NOT
+   reproduce the Jata Negeri Johor or any official government
+   insignia. Motif: Rumah Limas Johor roof silhouette over twin
+   railway tracks, framed by an antique-gold heritage ring.
+   Day (default) and night variants via CSS class.
+   ============================================================ */
+
+.jj-logo{display:inline-flex; align-items:center; flex-shrink:0}
+.jj-logo svg{display:block}
+
+/* compact variant */
+.jj-logo.sm svg{width:30px; height:30px}
+.jj-logo.lg svg{width:48px; height:48px}
