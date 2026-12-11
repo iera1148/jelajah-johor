@@ -1,0 +1,169 @@
+/* ============================================================
+   JELAJAH JOHOR — MEDIA INTEGRATION & FINAL POLISH (v7)
+   Cinematic hero background, Johor flag, ETS route reference,
+   header symmetry. Loads after structure.css.
+   ============================================================ */
+
+/* ---------- cinematic hero ---------- */
+.hero-cinema{
+  position:relative; background:#142B46; /* fallback while image loads */
+  border-bottom:1px solid var(--line);
+}
+.hero-bg{
+  position:absolute; inset:0;
+  background:url('/public/img/johor-hero-background.jpg') no-repeat;
+  background-size:cover;
+  background-position:center 65%;
+}
+.hero-overlay{
+  position:absolute; inset:0;
+  background:linear-gradient(90deg, rgba(16,29,48,.82) 0%, rgba(16,29,48,.55) 42%, rgba(16,29,48,.12) 75%, rgba(16,29,48,0) 100%);
+}
+.hero-in{position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:84px 28px 76px}
+.hero-copy{max-width:520px}
+.hero-copy h1{color:#fff; text-shadow:0 2px 18px rgba(10,20,36,.5)}
+.hero-copy h1 .grad{color:#fff}
+.hero-copy .sub{color:#dbe4ef; text-shadow:0 1px 10px rgba(10,20,36,.5)}
+.hero-cta .cta-primary{background:var(--johor-red); box-shadow:0 6px 20px rgba(139,35,50,.4)}
+.hero-cta .cta-primary:hover{filter:brightness(1.08)}
+.hero-cta .cta-ghost{background:rgba(255,255,255,.14); backdrop-filter:blur(6px); color:#fff; border-color:rgba(255,255,255,.45)}
+.hero-cta .cta-ghost:hover{border-color:#fff; color:#fff}
+.hero-route{color:#c6d2e2}
+.hero-route i{background:rgba(255,255,255,.5)}
+body.night .hero-cinema{background:#0c1424}
+body.night .hero-overlay{background:linear-gradient(90deg, rgba(8,14,26,.85) 0%, rgba(8,14,26,.6) 45%, rgba(8,14,26,.2) 80%, rgba(8,14,26,.05) 100%)}
+
+/* ---------- Johor flag ---------- */
+.flag{
+  height:20px; width:auto; border-radius:2px;
+  box-shadow:0 0 0 1px rgba(32,33,36,.12);
+  flex-shrink:0;
+}
+.site-footer .flag{height:18px}
+
+/* ---------- ETS route reference panel ---------- */
+.route-ref{
+  max-width:1240px; margin:18px auto 0; padding:0 28px;
+}
+.route-ref-head{
+  display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+  margin-bottom:12px; flex-wrap:wrap;
+}
+.route-ref-title{font-weight:700; font-size:14px; color:var(--ink)}
+.route-ref-sub{font-size:12.5px; color:var(--muted); max-width:560px; margin-top:3px}
+.route-ref-body{
+  border:1px solid var(--line); border-radius:12px; background:var(--card);
+  overflow:hidden; box-shadow:var(--shadow-sm);
+}
+.route-ref-body img{
+  width:100%; height:auto; display:block; transition:transform .3s var(--ease);
+  cursor:zoom-in;
+}
+.route-ref-body.enlarged{
+  position:fixed; inset:4vh 6vw; background:var(--bg); border-radius:14px;
+  box-shadow:var(--shadow-modal); overflow:auto; padding:16px; cursor:zoom-out;
+  z-index:200;
+}
+body.route-zoom{overflow:hidden}
+.route-ref-body.enlarged img{width:100%; height:auto}
+.route-ref-note{font-size:11.5px; color:var(--muted); margin-top:8px}
+
+/* ---------- header symmetry polish ---------- */
+.topbar-in{gap:28px}
+.topnav{margin-left:0; flex:1; justify-content:center}
+.topnav a{padding:8px 14px}
+.topbar-actions{gap:10px}
+.brand .jj-logo svg{width:34px; height:34px}
+.brand-txt{font-size:16px}
+/* header content aligns with page content */
+.topbar-in, .hero-in{padding-left:28px; padding-right:28px}
+@media(max-width:560px){
+  .topbar-in, .hero-in{padding-left:18px; padding-right:18px}
+}
+
+/* hero responsive heights */
+@media(min-width:1280px){
+  .hero-in{padding:104px 28px 96px}
+}
+@media(max-width:900px){
+  .hero-in{padding:64px 28px}
+  .hero-bg{background-position:70% center}
+  .hero-overlay{background:linear-gradient(90deg, rgba(16,29,48,.8) 0%, rgba(16,29,48,.5) 60%, rgba(16,29,48,.2) 100%)}
+}
+@media(max-width:560px){
+  .hero-in{padding:52px 18px}
+  .hero-bg{background-position:72% 60%}
+  .hero-overlay{background:linear-gradient(180deg, rgba(16,29,48,.55) 0%, rgba(16,29,48,.78) 100%)}
+  .hero-copy h1{font-size:31px}
+  .hero-cta{flex-direction:column; align-items:stretch}
+  .hero-cta .cta{justify-content:center}
+  .flag{height:16px}
+}
+
+/* ---------- hero contrast fixes (override earlier layers) ---------- */
+.hero-cinema h1,
+body.light .hero-cinema h1, body.night .hero-cinema h1{
+  background:none !important; -webkit-background-clip:initial !important; background-clip:initial !important;
+  color:#ffffff !important;
+}
+.hero-cinema h1 .grad{color:#ffd9a0 !important}
+body.light .hero-cinema .sub{color:#e4ebf4 !important}
+body.light .hero-cinema .cta-ghost{color:#ffffff !important; border-color:rgba(255,255,255,.6) !important; background:rgba(255,255,255,.12) !important}
+body.light .hero-cinema .cta-ghost:hover{background:rgba(255,255,255,.22) !important; color:#fff !important}
+body.light .hero-cinema .hero-route{color:#c9d4e3 !important}
+body.light .hero-cinema .hero-route i{background:rgba(255,255,255,.55) !important}
+
+/* ---------- header: prevent wrapping, single-line controls ---------- */
+.lang, .iconbtn{white-space:nowrap}
+#langBtn{min-width:64px; text-align:center}
+.topbar-actions{flex-shrink:0}
+.topbar .roles{flex-shrink:0}
+@media(max-width:1240px){
+  .topbar-in{gap:14px}
+  .topnav a{padding:8px 9px; font-size:13px}
+}
+@media(max-width:1080px){
+  .topnav{display:none}
+  .hamburger{display:block}
+}
+
+/* nav links single line */
+.topnav a{white-space:nowrap}
+.topnav{gap:2px}
+
+/* zoom overlay above everything, incl. sticky topbar */
+body.route-zoom .topbar{z-index:1}
+.route-ref-body.enlarged{z-index:200 !important}
+
+
+/* zoom: neutralise ancestor clipping so the fixed panel spans the viewport */
+body.route-zoom .wrap{overflow:visible}
+body.route-zoom .map-sec{overflow:visible}
+
+/* zoom: kill the topbar backdrop blur that blurs the whole enlarged panel */
+body.route-zoom .topbar{backdrop-filter:none; background:transparent}
+body.route-zoom .topbar *{visibility:hidden}
+
+/* zoom: kill ALL backdrop-filter containing blocks on the page */
+body.route-zoom .rail, body.route-zoom .ai-card, body.route-zoom .topbar{backdrop-filter:none !important}
+
+/* zoom: backdrop-filter anywhere near the panel traps fixed elements — kill all in zoom mode */
+body.route-zoom *{backdrop-filter:none !important}
+
+/* route zoom: strengthen fixed panel — dimension-driven instead of inset */
+.route-ref-body.enlarged{
+  position:fixed; top:4vh; left:6vw; right:6vw; bottom:4vh;
+  width:88vw; height:92vh;
+}
+
+/* mid-width header: collapse desktop nav earlier so controls fit */
+@media(max-width:1280px){
+  .topnav{display:none}
+  .hamburger{display:block}
+}
+
+/* large laptops: also collapse nav so account controls never clip */
+@media(max-width:1500px) and (min-width:1281px){
+  .topnav a{padding:8px 10px; font-size:13px}
+  .topbar-in{gap:16px}
+}

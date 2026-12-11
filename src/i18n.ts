@@ -22,6 +22,9 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     fAbout: 'About',
     fRegister: 'Register your business',
     fOwnerLogin: 'Business owner login',
+    routeRefTitle: 'ETS Route Reference',
+    routeRefSub: "Official KTM ETS service pattern along the Johor corridor — for orientation. The interactive map above remains the planning tool.",
+    routeRefNote: 'Illustrative concept artwork — service patterns shown are simplified and may differ from current KTM timetables. Always confirm times on the departures board or with KTM.',
   },
   bm: {
     /* nav */
@@ -40,6 +43,9 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     statUplift: 'Kenaikan pendapatan pengendali',
     heroCta1: 'Reka perjalanan saya',
     heroCta2: 'Terokai destinasi',
+    routeRefTitle: 'Peta Rujukan Laluan ETS',
+    routeRefSub: 'Corak perkhidmatan KTM ETS di sepanjang koridor Johor — untuk rujukan. Peta interaktif di atas kekal sebagai alat perancangan.',
+    routeRefNote: 'Konsep ilustrasi — corak perkhidmatan dipermudahkan dan mungkin berbeza daripada jadual semasa KTM. Sahkan masa di papan ketibaan atau dengan KTM.',
     navJourney: 'Pereka Perjalanan',
     navMap: 'Peta Rel',
     navTransit: 'Jadual Ketibaan',

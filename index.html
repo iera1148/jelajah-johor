@@ -16,7 +16,7 @@
 <div class="wrap">
   <header class="topbar" id="topbar">
     <div class="topbar-in">
-      <a class="brand jj-brand" href="#top"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span></a>
+      <a class="brand jj-brand" href="#top"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span> <img class="flag" src="public/img/johor-flag.png" alt="Johor state flag"></a>
       <nav class="topnav" id="topnav">
         <a href="#sec-journey" data-i18n="navJourney">Journey Designer</a>
         <a href="#sec-railmap" data-i18n="navMap">Rail Map</a>
@@ -46,7 +46,9 @@
   </header>
 
   <!-- HERO -->
-  <section class="hero" id="top">
+  <section class="hero hero-cinema" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-in">
       <div class="hero-copy">
         <h1 data-i18n="heroTitle">Discover Johor,<br>One Stop at a Time.</h1>
@@ -58,54 +60,6 @@
         <div class="hero-route">
           <span>JB Sentral</span><i></i><span>Kulai</span><i></i><span>Kluang</span><i></i><span>Batu Pahat</span><i></i><span>Muar</span><i></i><span>Segamat</span><i></i><span>Gemas</span>
         </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#E8EEF6"/><stop offset="1" stop-color="#F7F5F0"/>
-            </linearGradient>
-            <linearGradient id="htrain" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#1D3A5F"/><stop offset="1" stop-color="#142B46"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="520" height="420" rx="20" fill="url(#hsky)"/>
-          <!-- sun -->
-          <circle cx="440" cy="70" r="34" fill="#B89A5E" opacity=".55"/>
-          <!-- distant hills -->
-          <path d="M0 250 Q90 200 180 245 T360 240 T520 250 V420 H0 Z" fill="#c9d4e2" opacity=".8"/>
-          <!-- palm silhouettes -->
-          <g fill="#354F3E" opacity=".5">
-            <path d="M70 250 v-60 M70 190 q-18 -12 -34 -8 M70 190 q18 -12 34 -8 M70 190 q-10 -20 -26 -24 M70 190 q10 -20 26 -24 M70 190 q0 -22 -4 -30 M70 190 q0 -22 6 -30"/>
-            <path d="M120 255 v-45 M120 210 q-14 -10 -26 -6 M120 210 q14 -10 26 -6 M120 210 q-8 -16 -20 -20 M120 210 q8 -16 20 -20"/>
-          </g>
-          <!-- Rumah Limas silhouette on hill -->
-          <g transform="translate(330,178)">
-            <path d="M0 34 L30 8 L60 34 L52 34 L52 28 L40 36 L20 36 L8 28 L8 34 Z" fill="#8B2332"/>
-            <rect x="14" y="36" width="32" height="20" fill="#142B46"/>
-            <rect x="26" y="42" width="8" height="14" fill="#B89A5E"/>
-          </g>
-          <!-- railway viaduct -->
-          <rect x="0" y="288" width="520" height="10" fill="#8a93a3"/>
-          <g fill="#8a93a3"><rect x="30" y="298" width="10" height="50"/><rect x="120" y="298" width="10" height="50"/><rect x="210" y="298" width="10" height="50"/><rect x="300" y="298" width="10" height="50"/><rect x="390" y="298" width="10" height="50"/><rect x="480" y="298" width="10" height="50"/></g>
-          <!-- ETS train -->
-          <g transform="translate(96,240)">
-            <path d="M0 48 q0 -14 14 -14 h180 q34 0 44 14 l10 16 q4 8 -6 8 H10 q-10 0 -10 -10 Z" fill="url(#htrain)"/>
-            <rect x="24" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
-            <rect x="78" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
-            <rect x="132" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
-            <rect x="186" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
-            <rect x="228" y="52" width="14" height="10" rx="2" fill="#B89A5E"/>
-            <circle cx="44" cy="72" r="9" fill="#202124"/><circle cx="44" cy="72" r="4" fill="#9aa3b2"/>
-            <circle cx="180" cy="72" r="9" fill="#202124"/><circle cx="180" cy="72" r="4" fill="#9aa3b2"/>
-            <rect x="0" y="66" width="250" height="4" rx="2" fill="#B89A5E" opacity=".85"/>
-          </g>
-          <!-- track -->
-          <rect x="0" y="316" width="520" height="6" fill="#594437"/>
-          <g fill="#8a93a3"><rect x="20" y="314" width="8" height="10" rx="1"/><rect x="70" y="314" width="8" height="10" rx="1"/><rect x="120" y="314" width="8" height="10" rx="1"/><rect x="170" y="314" width="8" height="10" rx="1"/><rect x="220" y="314" width="8" height="10" rx="1"/><rect x="270" y="314" width="8" height="10" rx="1"/><rect x="320" y="314" width="8" height="10" rx="1"/><rect x="370" y="314" width="8" height="10" rx="1"/><rect x="420" y="314" width="8" height="10" rx="1"/><rect x="470" y="314" width="8" height="10" rx="1"/></g>
-          <!-- foreground -->
-          <rect x="0" y="330" width="520" height="90" rx="0" fill="#e6e2d6"/>
-        </svg>
       </div>
     </div>
   </section>
@@ -120,6 +74,19 @@
         <div class="train" id="train">🚄<span class="wake"></span></div>
       </div>
       <div style="font-size:12.5px;color:var(--muted)" data-i18n="hintRail">Tap a station to see what's hidden there — the train will take you</div>
+    </div>
+    <div class="route-ref">
+      <div class="route-ref-head">
+        <div>
+          <div class="route-ref-title" data-i18n="routeRefTitle">ETS Route Reference</div>
+          <div class="route-ref-sub" data-i18n="routeRefSub">Official KTM ETS service pattern along the Johor corridor — for orientation. The interactive map above remains the planning tool.</div>
+        </div>
+        <button class="btn-line" onclick="const el=document.getElementById('routeImg'); const on=!el.classList.contains('enlarged'); el.classList.toggle('enlarged', on); document.body.classList.toggle('route-zoom', on); if(on){el.dataset.home=el.dataset.home||''; document.body.appendChild(el);} else {document.querySelector('.route-ref').insertBefore(el, document.querySelector('.route-ref-note'));} this.textContent = on ? 'Collapse' : 'Enlarge'">Enlarge</button>
+      </div>
+      <div class="route-ref-body" id="routeImg">
+        <img src="public/img/ets-route-reference.png" alt="ETS railway route infographic covering the Johor corridor stations" loading="lazy">
+      </div>
+      <div class="route-ref-note" data-i18n="routeRefNote">Illustrative concept artwork — service patterns shown are simplified and may differ from current KTM timetables. Always confirm times on the departures board or with KTM.</div>
     </div>
   </section>
 
@@ -487,7 +454,7 @@
   <footer class="site-footer">
     <div class="footer-in">
       <div class="f-col f-brand">
-        <div class="jj-brand"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span></div>
+        <div class="jj-brand"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span> <img class="flag" src="public/img/johor-flag.png" alt="Johor state flag"></div>
         <p>Menyusuri Rel, Menyingkap Warisan.</p>
         <p class="f-small">Discover Johor's heritage, food and local businesses along the ETS line — planned around the time you actually have.</p>
       </div>
