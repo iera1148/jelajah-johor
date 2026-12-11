@@ -60,44 +60,47 @@ export function startTrainIdle(): void {
   if (!train) return;
   train.style.left = TRAIN_LEFT_LOW;
   idleTimer = setInterval(() => {
-    if (document.querySelector('.stn.hot') || document.getElementById('stPop')) return; // paused when user engaged
+    if (document.querySelector('.stn.hot') || document.getElementById('stPanel')) return; // paused when user engaged
     const cur = parseFloat(train.style.left) || 6;
     train.style.left = cur > 50 ? TRAIN_LEFT_LOW : TRAIN_LEFT_HIGH;
   }, 3400);
 }
 
-/** Station popup: compact card that opens the destination guide. */
+/**
+ * Station summary panel: a dedicated container below the interactive route
+ * (never floating over it). One instance; updates in place on station switch.
+ */
 function showStationPopup(
   s: Station,
   eta: { mins: number; fare: number } | undefined,
   here: Operator[],
 ): void {
-  document.getElementById('stPop')?.remove();
-  const pop = document.createElement('div');
-  pop.id = 'stPop';
+  let panel = document.getElementById('stPanel');
+  if (!panel) {
+    // dedicated slot inserted right after the rail card, inside the section
+    const rail = document.querySelector('.rail');
+    if (!rail) return;
+    panel = document.createElement('div');
+    panel.id = 'stPanel';
+    rail.parentElement?.insertBefore(panel, rail.nextSibling);
+  }
   const next = nextDepartures(s.id, 1)[0];
-  pop.innerHTML = `
-    <button class="authx" title="Close" aria-label="Close">✕</button>
-    <div class="stp-name">${s.name}</div>
-    <div class="stp-eta">${eta && eta.mins > 0 ? `🚆 ${fmtDuration(eta.mins)} from JB · from RM ${eta.fare}` : '🚆 origin station'}${next ? ` · next train ${next.svc} at ${next.time}` : ''}</div>
-    <div class="stp-gems">Highlights: ${s.gems}</div>
-    <div class="stp-ops">${here.length
-      ? `${here.length} verified operator${here.length > 1 ? 's' : ''} — ${here.slice(0, 2).map(o => o.name).join(', ')}${here.length > 2 ? ` +${here.length - 2} more` : ''}`
-      : 'No verified operators here yet'}</div>
-    <button class="btn-primary stp-more">Explore ${s.district}</button>`;
-  // On mobile the rail panel is a horizontal scroll container (and creates a
-  // containing block for fixed children), so the popup is appended to body there.
-  const mobile = window.matchMedia('(max-width: 640px)').matches;
-  (mobile ? document.body : document.querySelector('.rail'))?.appendChild(pop);
-  if (mobile) pop.classList.add('stp-fixed');
-  pop.querySelector('.authx')?.addEventListener('click', () => pop.remove());
-  pop.querySelector('.stp-more')?.addEventListener('click', () => {
-    pop.remove();
-    openStationDetails(s.id);
-  });
-}
-
-/**
+  panel.innerHTML = `
+    <div class="stp-card">
+      <div class="stp-main">
+        <div class="stp-name">${s.name}</div>
+        <div class="stp-district">${s.district}</div>
+        <div class="stp-eta">${eta && eta.mins > 0 ? `🚆 ${fmtDuration(eta.mins)} from JB · from RM ${eta.fare}` : '🚆 origin station'}${next ? ` · next train ${next.svc} at ${next.time}` : ''}</div>
+        <div class="stp-gems">Highlights: ${s.gems}</div>
+        <div class="stp-ops">${here.length
+          ? `${here.length} verified operator${here.length > 1 ? 's' : ''} — ${here.slice(0, 2).map(o => o.name).join(', ')}${here.length > 2 ? ` +${here.length - 2} more` : ''}`
+          : 'No verified operators here yet'}</div>
+      </div>
+      <button class="btn-primary stp-more">Explore ${s.district}</button>
+    </div>`;
+  panel.querySelector('.stp-more')?.addEventListener('click', () => openStationDetails(s.id));
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}/**
  * Station destination guide — structured into Overview, Leisure, Education and
  * Operators. All actions bind to existing functionality. No fabricated data:
  * leisure/education groupings are derived from each operator's real category
