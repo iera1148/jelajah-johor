@@ -1,0 +1,184 @@
+/* ============================================================
+   JELAJAH JOHOR — CLEAN MINIMAL LAYER (v5)
+   De-clutters the heritage layers: hides decorative background
+   effects, flattens cards, simplifies dividers and hero.
+   Loaded last — overrides earlier files.
+   ============================================================ */
+
+/* ---------- remove decorative background effects ---------- */
+.aura, .grain, .batik{display:none !important}
+
+/* ---------- simple hairline divider (no songket band) ---------- */
+.divider{
+  height:1px; margin:48px 0 0; background:var(--line); opacity:1;
+  background-image:none; -webkit-mask-image:none; mask-image:none;
+}
+.divider::before{content:none}
+
+/* ---------- rail panel: plain card, no ticket punch holes ---------- */
+.rail::before, .rail::after{display:none}
+.rail{
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+
+/* ---------- passport: plain card ---------- */
+.passport::before{display:none}
+.passport{background:var(--card); border:1px solid var(--line)}
+
+/* ---------- hero: restrained sizes, calm colours ---------- */
+header{padding:36px 0 8px}
+h1{font-size:clamp(36px, 4.6vw, 54px); line-height:1.12}
+.sub{font-size:16px; max-width:600px}
+.h-badge{display:none}
+.stats{display:none}
+.stat-note{display:none}
+body.light h1, body.night h1{background:none; -webkit-background-clip:initial; background-clip:initial; color:var(--johor-navy)}
+body.night h1{color:var(--ink)}
+h1 .grad{color:var(--johor-red); background:none; -webkit-background-clip:initial; background-clip:initial}
+body.night h1 .grad{color:var(--acc)}
+.jticker{display:none}
+
+/* ---------- typography: quiet defaults ---------- */
+body{font-size:15px; line-height:1.6; letter-spacing:0}
+.sec-tag{font-size:12px; letter-spacing:2px; color:var(--muted); font-weight:600}
+.sec-title{font-family:var(--font-display); font-size:clamp(22px, 2.6vw, 28px); margin:6px 0 26px; letter-spacing:0}
+.panel h4, .depboard h4, .passport h4, .feedwrap h4{font-size:14px; font-weight:700; color:var(--ink)}
+.kpi .big, .icard .big{font-family:var(--font-body); font-weight:800; letter-spacing:-.3px}
+.stat .n{font-family:var(--font-body)}
+
+/* ---------- cards: flat, hairline, minimal shadow ---------- */
+.stat, .ai-card, .icard, .ocard, .panel, .leg, .depboard, .passport,
+.feedwrap, .authcard, .opdetail, .corridor, .rail{
+  box-shadow:var(--shadow-sm);
+}
+.ocard:hover, .panel:hover, .icard:hover{box-shadow:var(--shadow); transform:none}
+.ocard{border:1px solid var(--line)}
+.ocard .nm{font-size:16px; font-weight:700}
+.ocard .vb{background:var(--bg2); border:1px solid var(--line); color:var(--muted); font-weight:600}
+.ocard .vb[style*="acc2"], .ocard .vb[style*="acc"]{background:rgba(20,43,70,.06); color:var(--johor-navy)}
+
+/* remove the gold underline under stats & misc decorations */
+.stat::after{display:none}
+.insight{background:var(--bg2); border:1px solid var(--line); border-radius:12px}
+.insight .tag{color:var(--gold-bright)}
+.sharebtn{background:var(--bg2); color:var(--acc); border:1px solid var(--line)}
+
+/* ---------- buttons ---------- */
+.btn-primary{box-shadow:none}
+.cta-primary{box-shadow:none}
+.btn-book{box-shadow:none}
+body.light .btn-primary{box-shadow:none}
+body.light .btn-primary.green{box-shadow:none}
+
+/* ---------- heritage ticker replaced by quiet note ---------- */
+
+/* ---------- dashboards: white, minimal ---------- */
+body.appmode.gov-theme, body.appmode.biz-theme{background:var(--bg2)}
+body.appmode.gov-theme .appbar, body.appmode.biz-theme .appbar{
+  background:var(--card); border-bottom:1px solid var(--line);
+}
+.gov-theme .appbar .wtitle{background:var(--bg2); color:var(--ink); border:1px solid var(--line); font-family:var(--font-body); letter-spacing:1.5px}
+.biz-theme .appbar .wtitle{background:var(--bg2); color:var(--ink); border:1px solid var(--line); font-family:var(--font-body); letter-spacing:1.5px}
+.gov-theme .appbar .awho .avt{background:var(--johor-navy); color:#fff}
+.biz-theme .appbar .awho .avt{background:#2e6b46; color:#fff}
+body.appmode .panel, body.appmode .icard{box-shadow:var(--shadow-sm)}
+.dash-head .ic{background:var(--bg2); border:1px solid var(--line); color:var(--muted); font-size:11px}
+.dash-head .ic.ic-biz{background:var(--bg2); color:var(--muted)}
+.pillpend{background:var(--bg2); color:var(--muted); border:1px solid var(--line)}
+.gov-theme .bars .b{background:linear-gradient(180deg,#27436a,#27436a)}
+.biz-theme .bars .b{background:linear-gradient(180deg,#2e6b46,#2e6b46)}
+.bars .b{background:#27436a}
+.bars .b.gd{background:var(--johor-gold)}
+body.light .bars .b{background:#27436a}
+body.light .bars .b.gd{background:var(--johor-gold)}
+
+/* footer: minimal */
+footer{margin:56px 0 40px}
+footer .jj-logo svg{width:40px; height:40px}
+.footer-motto{color:var(--muted); font-style:italic; font-family:var(--font-display)}
+
+/* ---------- nav: compact, single line ---------- */
+.nav{margin-bottom:28px}
+.jj-brand .brand-txt{font-size:17px; font-weight:800; color:var(--johor-navy)}
+body.night .jj-brand .brand-txt{color:var(--ink)}
+.lang{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 14px}
+.rolebtn{font-weight:600}
+
+/* ---------- override legacy warm-sand light mode: white dominates ---------- */
+body.light{
+  --bg:#FFFFFF; --bg2:#F7F5F0; --card:#FFFFFF; --card2:#F7F5F0;
+  --line:#E5E7EB; --line-strong:#d6d3cb;
+  --ink:#202124; --ink-soft:#3d4150; --muted:#64748B;
+  --acc:#142B46; --acc2:#27436a; --gold:#B89A5E; --gold-bright:#a8894e;
+  --maroon:#8B2332; --red:#b03a3a; --green:#2e6b46; --pink:#9c4f63;
+  background:#FFFFFF;
+}
+body.light .stat, body.light .rail, body.light .ai-card, body.light .icard, body.light .ocard,
+body.light .panel, body.light .leg, body.light .roles, body.light .depboard, body.light .passport,
+body.light .feedwrap{background:var(--card); border-color:var(--line)}
+body.light h1{background:none; -webkit-background-clip:initial; color:var(--johor-navy)}
+body.light .sub{color:var(--muted)}
+body.light .cta-primary{background:var(--johor-navy); color:#fff}
+body.light .cta-ghost{color:var(--johor-navy); border-color:var(--line-strong)}
+body.light .cta-ghost:hover{border-color:var(--johor-red); color:var(--johor-red)}
+body.light .qbtn{background:var(--bg2); border-color:var(--line); color:var(--acc)}
+body.light .rolebtn.on{background:var(--johor-navy); color:#fff}
+body.light .bubble.me{background:var(--johor-navy); color:#fff}
+body.light .nlbox .nlbtn{background:var(--johor-navy); color:#fff}
+body.light .btn-primary{background:var(--johor-navy)}
+body.light .btn-primary.green{background:#2e6b46}
+body.light .btn-book{background:#2e6b46}
+body.light .nlbox input{border-color:var(--line-strong); background:var(--card)}
+body.light .track{background:linear-gradient(90deg,var(--johor-navy) 0%,var(--johor-gold) 50%,var(--johor-navy) 100%); box-shadow:none}
+body.light .stn .dot{background:#fff; border-color:var(--johor-navy)}
+body.light .stn.hot .dot{border-color:var(--johor-red)}
+body.light .stn .raileta{color:var(--johor-red)}
+body.light .stn .railcats{color:var(--gold-bright)}
+body.light .h-badge{display:none}
+body.light .ring{background:conic-gradient(var(--johor-gold) calc(var(--p)*1%), #eee 0)}
+body.light .ring::after{background:var(--card)}
+body.light .stamp.got{color:var(--johor-red); background:#fff; border-color:var(--johor-gold)}
+body.light .mchip.b{background:#eef4ef; color:#2e6b46}
+body.light .mchip.g{background:#f6f1e4; color:#8a7233}
+body.light .mchip.p{background:#f6ecf0; color:#9c4f63}
+body.light .mtag{background:var(--bg2); color:var(--ink-soft)}
+body.light .insight{background:var(--bg2); border-color:var(--line)}
+body.light .insight b{color:var(--johor-navy)}
+body.light .insight .tag{color:var(--gold-bright)}
+body.light .ai-head{background:var(--card)}
+body.light .bubble.bot{background:var(--bg2); color:var(--ink)}
+body.light .caret{background:var(--acc)}
+body.light .nlparse{background:var(--bg2); border-color:var(--line)}
+body.light .nlchip{background:var(--card); color:var(--muted)}
+body.light .deprow .svc{color:var(--johor-red); background:#fdf3f4; border-color:#eddcdc}
+body.light .feeditem .fi{background:var(--bg2)}
+body.light .trow .db i, body.light .bar i, body.light .complete .cbar i{background:var(--johor-navy)}
+body.light .ic1 .big{color:var(--johor-gold-bright, #a8894e)}
+body.light .ic2 .big{color:var(--johor-navy)}
+body.light .ic3 .big{color:#2e6b46}
+body.light .ic4 .big{color:var(--johor-red)}
+body.light .sim-row input[type=range]{accent-color:var(--johor-navy)}
+body.light .searchbar input[type=text], body.light .searchbar select{background:var(--card); border-color:var(--line)}
+body.light .afield input, body.light .afield select{background:var(--card); border-color:var(--line)}
+body.light .gov-theme .appbar .wtitle, body.light .biz-theme .appbar .wtitle{background:var(--bg2); color:var(--ink)}
+body.light .jj-brand .brand-txt{color:var(--johor-navy)}
+body.light footer{color:var(--muted)}
+body.light .progressbar{background:var(--johor-navy)}
+body.light .heart.saved{background:#fdf3f4; border-color:var(--johor-red)}
+
+/* ---------- dashboard KPI colour discipline: navy first, gold/red accents ---------- */
+.kpi .big{color:var(--johor-navy) !important}
+.gov-theme .kpi .big{color:var(--johor-navy) !important}
+.biz-theme .kpi .big{color:#2e6b46 !important}
+.trow .db i{background:var(--johor-navy) !important}
+.trow .dv{color:var(--ink) !important}
+.gov-theme .trow .db i{background:var(--johor-navy) !important}
+.complete .cbar i{background:var(--johor-navy) !important}
+body.night .kpi .big{color:var(--gold) !important}
+body.night .trow .db i{background:var(--gold) !important}
+body.night .trow .dv{color:var(--ink-soft) !important}
+/* KPI trend labels: muted, not bold green everywhere */
+.trend{font-weight:600}
+.up{color:var(--green)}

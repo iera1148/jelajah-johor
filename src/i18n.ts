@@ -7,9 +7,9 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
   /* The markup holds the display default; `en`/`bm` entries override it
      so both languages are fully covered in both switch directions. */
   en: {
-    brandMotto: 'Menyusuri Rel, Menyingkap Warisan',
-    heroTitle: 'Menyusuri Rel,<br>Menyingkap <span class="grad">Warisan.</span>',
-    heroSub: 'Every stop tells a story. Discover Johor\'s <b style="color:var(--gold)">heritage, culture and local flavours</b> through your ETS journey — the first journey designer built around <b style="color:var(--gold)">dwell time</b>, turning free hours between rides into real discoveries along the line.',
+    brandMotto: '',
+    heroTitle: 'Discover Johor,<br>One Stop at a Time.',
+    heroSub: "Discover Johor's heritage, local flavours and unforgettable experiences along your ETS journey.",
     footerMotto: 'Menyusuri Rel, Menyingkap Warisan.',
   },
   bm: {
@@ -21,14 +21,14 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     navLogout: 'Log Keluar',
     brandTag: '· <b>Jelajah Seluruh Johor</b>',
     brandMotto: 'Menyusuri Rel, Menyingkap Warisan',
-    heroTitle: 'Menyusuri Rel,<br>Menyingkap <span class="grad">Warisan.</span>',
-    heroSub: 'Setiap persinggahan, sebuah cerita. Kenali keunikan <b style="color:var(--gold)">budaya, warisan dan citarasa Johor</b> melalui perjalanan ETS anda — pereka perjalanan pertama yang dibina berdasarkan <b style="color:var(--gold)">masa lapang</b>, menjadikan jam-jam kosong antara perjalanan sebagai penemuan sebenar di sepanjang laluan.',
+    heroTitle: 'Jelajahi Johor,<br>Setiap Persinggahan.',
+    heroSub: 'Terokai warisan, citarasa tempatan dan pengalaman yang tidak dilupakan di sepanjang perjalanan ETS anda.',
     statTowns: 'Bandar di sepanjang laluan ETS',
     statOps: 'Pengendali kecil yang disahkan',
     statRouted: 'RM disalurkan ke pengendali luar bandar',
     statUplift: 'Kenaikan pendapatan pengendali',
     heroCta1: 'Reka perjalanan saya',
-    heroCta2: 'Terokai laluan ↓',
+    heroCta2: 'Terokai destinasi',
     statNote: 'Angka perintis ilustratif (data demo) — bukan statistik rasmi.',
     footerMotto: 'Menyusuri Rel, Menyingkap Warisan.',
     hintRail: 'Ketik sebuah stesen untuk melihat apa yang tersembunyi di sana — kereta api akan membawa anda',
