@@ -182,3 +182,10 @@ body.night .trow .dv{color:var(--ink-soft) !important}
 /* KPI trend labels: muted, not bold green everywhere */
 .trend{font-weight:600}
 .up{color:var(--green)}
+
+
+/* mobile: contain any wide grids */
+@media(max-width:640px){
+  .travel-grid, .ogrid, .dash-grid, .igrid, .searchbar, .sim-outs{min-width:0}
+  .wrap{overflow-x:clip}
+}

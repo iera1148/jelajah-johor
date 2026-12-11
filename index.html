@@ -14,28 +14,104 @@
 <div class="aura"></div><div class="grain"></div><div class="batik"></div>
 
 <div class="wrap">
-  <header>
-    <div class="nav">
-      <div class="brand jj-brand"><span class="jj-logo" data-logo></span> <div class="brand-txt">Jelajah Johor</div></div>
-      <button class="lang" id="themeBtn" onclick="toggleTheme()" title="Dark / Light mode">🌙</button>
-      <button class="lang" id="langBtn" onclick="toggleLang()">🌐 EN</button>
-      <div class="roles" id="roles">
-        <button class="rolebtn on" onclick="setRole('public', this)"><span data-i18n="rolePublic">Public</span></button>
-        <button class="rolebtn" onclick="guardRole('gov', this)"><span data-i18n="roleGov">Government</span></button>
-        <button class="rolebtn" onclick="guardRole('biz', this)"><span data-i18n="roleBiz">Business</span></button>
+  <header class="topbar" id="topbar">
+    <div class="topbar-in">
+      <a class="brand jj-brand" href="#top"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span></a>
+      <nav class="topnav" id="topnav">
+        <a href="#sec-journey" data-i18n="navJourney">Journey Designer</a>
+        <a href="#sec-railmap" data-i18n="navMap">Rail Map</a>
+        <a href="#sec-transit" data-i18n="navTransit">Departures</a>
+        <a href="#sec-ops" data-i18n="navMarket">Marketplace</a>
+        <a href="#sec-passport" data-i18n="navPassport">Passport</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="iconbtn" id="themeBtn" onclick="toggleTheme()" title="Dark / Light mode" aria-label="Toggle dark mode">🌙</button>
+        <button class="iconbtn" id="langBtn" onclick="toggleLang()" aria-label="Switch language">🌐 EN</button>
+        <div class="roles" id="roles">
+          <button class="rolebtn on" onclick="setRole('public', this)"><span data-i18n="rolePublic">Public</span></button>
+          <button class="rolebtn" onclick="guardRole('gov', this)"><span data-i18n="roleGov">Government</span></button>
+          <button class="rolebtn" onclick="guardRole('biz', this)"><span data-i18n="roleBiz">Business</span></button>
+        </div>
+        <button class="btn-account" id="userBtn" onclick="showLogin()" data-i18n="navLogin">Login</button>
+        <button class="hamburger" id="navToggle" aria-label="Menu" aria-expanded="false" onclick="document.getElementById('mobileMenu').classList.toggle('open'); this.setAttribute('aria-expanded', document.getElementById('mobileMenu').classList.contains('open'))"><span></span><span></span><span></span></button>
       </div>
-      <button class="lang" id="userBtn" onclick="showLogin()" data-i18n="navLogin">Login</button>
     </div>
-    <h1 data-i18n="heroTitle">Discover Johor,<br>One Stop at a Time.</h1>
-    <p class="sub" data-i18n="heroSub">Discover Johor's heritage, local flavours and unforgettable experiences along your ETS journey.</p>
-    <div class="hero-cta">
-      <button class="cta cta-primary" onclick="document.getElementById('nlInput')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('nlInput')?.focus(),600)" data-i18n="heroCta1">Plan my journey</button>
-      <a class="cta cta-ghost" href="#sec-ops" data-i18n="heroCta2">Explore destinations</a>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#sec-journey" data-i18n="navJourney">Journey Designer</a>
+      <a href="#sec-railmap" data-i18n="navMap">Rail Map</a>
+      <a href="#sec-transit" data-i18n="navTransit">Departures</a>
+      <a href="#sec-ops" data-i18n="navMarket">Marketplace</a>
+      <a href="#sec-passport" data-i18n="navPassport">Passport</a>
     </div>
-    </header>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <h1 data-i18n="heroTitle">Discover Johor,<br>One Stop at a Time.</h1>
+        <p class="sub" data-i18n="heroSub">Discover Johor's heritage, local flavours and unforgettable experiences along your ETS journey.</p>
+        <div class="hero-cta">
+          <button class="cta cta-primary" onclick="document.getElementById('nlInput')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('nlInput')?.focus(),600)" data-i18n="heroCta1">Plan my journey</button>
+          <a class="cta cta-ghost" href="#sec-ops" data-i18n="heroCta2">Explore destinations</a>
+        </div>
+        <div class="hero-route">
+          <span>JB Sentral</span><i></i><span>Kulai</span><i></i><span>Kluang</span><i></i><span>Batu Pahat</span><i></i><span>Muar</span><i></i><span>Segamat</span><i></i><span>Gemas</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E8EEF6"/><stop offset="1" stop-color="#F7F5F0"/>
+            </linearGradient>
+            <linearGradient id="htrain" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#1D3A5F"/><stop offset="1" stop-color="#142B46"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="520" height="420" rx="20" fill="url(#hsky)"/>
+          <!-- sun -->
+          <circle cx="440" cy="70" r="34" fill="#B89A5E" opacity=".55"/>
+          <!-- distant hills -->
+          <path d="M0 250 Q90 200 180 245 T360 240 T520 250 V420 H0 Z" fill="#c9d4e2" opacity=".8"/>
+          <!-- palm silhouettes -->
+          <g fill="#354F3E" opacity=".5">
+            <path d="M70 250 v-60 M70 190 q-18 -12 -34 -8 M70 190 q18 -12 34 -8 M70 190 q-10 -20 -26 -24 M70 190 q10 -20 26 -24 M70 190 q0 -22 -4 -30 M70 190 q0 -22 6 -30"/>
+            <path d="M120 255 v-45 M120 210 q-14 -10 -26 -6 M120 210 q14 -10 26 -6 M120 210 q-8 -16 -20 -20 M120 210 q8 -16 20 -20"/>
+          </g>
+          <!-- Rumah Limas silhouette on hill -->
+          <g transform="translate(330,178)">
+            <path d="M0 34 L30 8 L60 34 L52 34 L52 28 L40 36 L20 36 L8 28 L8 34 Z" fill="#8B2332"/>
+            <rect x="14" y="36" width="32" height="20" fill="#142B46"/>
+            <rect x="26" y="42" width="8" height="14" fill="#B89A5E"/>
+          </g>
+          <!-- railway viaduct -->
+          <rect x="0" y="288" width="520" height="10" fill="#8a93a3"/>
+          <g fill="#8a93a3"><rect x="30" y="298" width="10" height="50"/><rect x="120" y="298" width="10" height="50"/><rect x="210" y="298" width="10" height="50"/><rect x="300" y="298" width="10" height="50"/><rect x="390" y="298" width="10" height="50"/><rect x="480" y="298" width="10" height="50"/></g>
+          <!-- ETS train -->
+          <g transform="translate(96,240)">
+            <path d="M0 48 q0 -14 14 -14 h180 q34 0 44 14 l10 16 q4 8 -6 8 H10 q-10 0 -10 -10 Z" fill="url(#htrain)"/>
+            <rect x="24" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
+            <rect x="78" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
+            <rect x="132" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
+            <rect x="186" y="44" width="42" height="18" rx="4" fill="#D8E3F0"/>
+            <rect x="228" y="52" width="14" height="10" rx="2" fill="#B89A5E"/>
+            <circle cx="44" cy="72" r="9" fill="#202124"/><circle cx="44" cy="72" r="4" fill="#9aa3b2"/>
+            <circle cx="180" cy="72" r="9" fill="#202124"/><circle cx="180" cy="72" r="4" fill="#9aa3b2"/>
+            <rect x="0" y="66" width="250" height="4" rx="2" fill="#B89A5E" opacity=".85"/>
+          </g>
+          <!-- track -->
+          <rect x="0" y="316" width="520" height="6" fill="#594437"/>
+          <g fill="#8a93a3"><rect x="20" y="314" width="8" height="10" rx="1"/><rect x="70" y="314" width="8" height="10" rx="1"/><rect x="120" y="314" width="8" height="10" rx="1"/><rect x="170" y="314" width="8" height="10" rx="1"/><rect x="220" y="314" width="8" height="10" rx="1"/><rect x="270" y="314" width="8" height="10" rx="1"/><rect x="320" y="314" width="8" height="10" rx="1"/><rect x="370" y="314" width="8" height="10" rx="1"/><rect x="420" y="314" width="8" height="10" rx="1"/><rect x="470" y="314" width="8" height="10" rx="1"/></g>
+          <!-- foreground -->
+          <rect x="0" y="330" width="520" height="90" rx="0" fill="#e6e2d6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
 
   <!-- RAIL MAP -->
-  <section class="map-sec">
+  <section class="map-sec" id="sec-railmap">
     <div class="sec-tag" data-i18n="secLine">The Line</div>
     <div class="sec-title" data-i18n="secLineT">One train line. Eight hidden worlds.</div>
     <div class="rail">
@@ -48,7 +124,7 @@
   </section>
 
   <!-- LIVE DEPARTURES + PASSPORT -->
-  <section class="travel-sec">
+  <section class="travel-sec" id="sec-transit">
     <div class="sec-tag" style="text-align:center" data-i18n="secTransit">Live Transit</div>
     <div class="sec-title" style="text-align:center" data-i18n="secTransitT">Plan around the real timetable</div>
     <div class="travel-grid">
@@ -58,7 +134,7 @@
         <select id="depStation" onchange="renderDeps()"></select>
         <div id="depList" style="margin-top:8px"></div>
       </div>
-      <div class="passport">
+      <div class="passport" id="sec-passport">
         <h4><span class="jj-logo sm" data-logo></span> <span data-i18n="passTitle">Jelajah Passport</span> <span class="vb" style="margin-left:auto">Beta</span></h4>
         <div class="ring" id="passRing" style="--p:0"><div class="rv"><b id="passCount">0/7</b><span>STATIONS</span></div></div>
         <div class="stamprow" id="stampRow"></div>
@@ -69,7 +145,7 @@
   </section>
 
   <!-- AI CONCIERGE -->
-  <section class="ai-sec">
+  <section class="ai-sec" id="sec-journey">
     <div class="sec-tag" style="text-align:center" data-i18n="secExp">The Experience</div>
     <div class="sec-title" style="text-align:center" data-i18n="secExpT">Meet Jelajah — your AI journey designer</div>
     <div class="ai-card">
@@ -130,15 +206,26 @@
   <!-- ========== GOVERNMENT DASHBOARD ========== -->
   <!-- ========== GOVERNMENT WORKSPACE ========== -->
   <div class="appbar" id="appbar-gov">
-    <div class="abrand jj-brand"><span class="jj-logo sm" data-logo></span> Jelajah Johor</div>
-    <span class="wtitle">GOVERNMENT WORKSPACE</span>
+    <div class="abrand jj-brand"><span class="jj-logo sm" data-logo></span> <span class="brand-txt">Jelajah Johor</span></div>
+    <span class="wtitle">Government Workspace</span>
     <div class="spacer"></div>
     <div class="awho"><div class="avt">G</div> <span id="govWho">Tourism Johor Officer</span></div>
-    <button class="btn-backsite" onclick="exitAppMode()">← Back to site</button>
+    <button class="btn-backsite" onclick="exitAppMode()">Back to site</button>
     <button class="btn-logout2" onclick="doLogout()">Logout</button>
   </div>
+  <div class="dash-shell" id="gov-shell">
+    <aside class="dash-side">
+      <nav class="side-nav">
+        <a href="#g-overview" class="side-link on">Overview</a>
+        <a href="#g-operators" class="side-link">Operators</a>
+        <a href="#g-businesses" class="side-link">Businesses</a>
+        <a href="#g-accounts" class="side-link">Accounts</a>
+        <a href="#g-insights" class="side-link">Insights</a>
+      </nav>
+    </aside>
+    <div class="dash-main">
   <section class="dash" id="dash-gov">
-    <div class="dash-head">
+    <div class="dash-head" id="g-overview">
       <div class="ic ic-gov">GOV</div>
       <div>
         <h3>Government Command Centre</h3>
@@ -155,7 +242,7 @@
     </div>
 
     <div class="dash-grid cols-2">
-      <div class="panel">
+      <div class="panel" id="g-operators">
         <h4>Spending Distribution by District <span class="rr">share of rural spend</span></h4>
         <div id="govDist"></div>
         <div class="insight"><span class="tag">✦ BEYOND AI POLICY INSIGHT</span><br>
@@ -194,7 +281,7 @@
     </div>
 
     <div class="dash-grid cols-2">
-      <div class="panel">
+      <div class="panel" id="g-businesses">
         <h4>Manage Businesses <span class="rr">add / edit / delete any listing</span></h4>
         <div style="display:flex; gap:8px; margin-bottom:6px">
           <button class="btn-line ok" onclick="govAddBiz()">Add business</button>
@@ -220,7 +307,7 @@
     </div>
 
     <div class="dash-grid cols-2">
-      <div class="panel">
+      <div class="panel" id="g-accounts">
         <h4>Demo Account Management <span class="rr">create demo accounts instantly</span></h4>
         <div style="display:flex; gap:8px; flex-wrap:wrap">
           <input type="text" id="teEmail" placeholder="e.g. test.owner@johor.my" style="flex:1; min-width:180px; padding:10px 13px; border-radius:10px; border:1.5px solid var(--line); background:var(--card2); color:var(--ink); font-family:inherit; font-size:13px">
@@ -240,7 +327,7 @@
     </div>
 
     <div class="dash-grid cols-2">
-      <div class="panel" style="grid-column:1/-1">
+      <div class="panel" id="g-insights" style="grid-column:1/-1">
         <h4>Visitor Insights <span class="rr">for tourism agencies &amp; councils · sample pilot data</span></h4>
         <div class="dash-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); margin:0 0 14px">
           <div class="panel" style="padding:14px"><div style="font-size:11.5px; color:var(--muted)">Plans made this month</div><div style="font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:800; color:var(--maroon)" id="insPlans">1,240</div></div>
@@ -261,19 +348,32 @@
       </div>
     </div>
   </section>
+  </div>
+  </div>
 
   <!-- ========== BUSINESS OWNER DASHBOARD ========== -->
   <!-- ========== BUSINESS WORKSPACE ========== -->
   <div class="appbar" id="appbar-biz">
-    <div class="abrand jj-brand"><span class="jj-logo sm" data-logo></span> Jelajah Johor</div>
-    <span class="wtitle">BUSINESS WORKSPACE</span>
+    <div class="abrand jj-brand"><span class="jj-logo sm" data-logo></span> <span class="brand-txt">Jelajah Johor</span></div>
+    <span class="wtitle">Business Workspace</span>
     <div class="spacer"></div>
     <div class="awho"><div class="avt">W</div> <span id="bizWho">Warung Kak Pah</span></div>
-    <button class="btn-backsite" onclick="exitAppMode()">← Back to site</button>
+    <button class="btn-backsite" onclick="exitAppMode()">Back to site</button>
     <button class="btn-logout2" onclick="doLogout()">Logout</button>
   </div>
+  <div class="dash-shell" id="biz-shell">
+    <aside class="dash-side">
+      <nav class="side-nav">
+        <a href="#b-overview" class="side-link on">Overview</a>
+        <a href="#b-listings" class="side-link">Listings</a>
+        <a href="#b-bookings" class="side-link">Bookings</a>
+        <a href="#b-payouts" class="side-link">Payouts</a>
+        <a href="#b-ssm" class="side-link">SSM</a>
+      </nav>
+    </aside>
+    <div class="dash-main">
   <section class="dash" id="dash-biz">
-    <div class="dash-head">
+    <div class="dash-head" id="b-overview">
       <div class="ic ic-biz">BIZ</div>
       <div>
         <h3>Business Owner Studio</h3>
@@ -290,7 +390,7 @@
     </div>
 
     <div class="dash-grid cols-2">
-      <div class="panel">
+      <div class="panel" id="b-overview">
         <h4>Your Listing <span class="rr">the only "website" you need</span></h4>
         <div class="listing-card">
           <div class="thumb">🍛</div>
@@ -311,14 +411,14 @@
           <button class="btn-line" onclick="openWa(1)">My stats</button>
         </div>
       </div>
-      <div class="panel">
+      <div class="panel" id="b-bookings">
         <h4>Recent Bookings</h4>
         <div id="bizBookings"></div>
       </div>
     </div>
 
     <div class="dash-grid cols-2">
-      <div class="panel">
+      <div class="panel" id="b-payouts">
         <h4>Payouts &amp; Income</h4>
         <div id="bizPayouts"></div>
         <div style="font-size:12px; color:var(--muted); margin-top:10px">Paid instantly to your bank account via QR / FPX. No commission, no subscription — <b style="color:var(--gold)">100% of every booking is yours</b>.</div>
@@ -330,7 +430,7 @@
     </div>
 
     <div class="dash-grid cols-2">
-      <div class="panel">
+      <div class="panel" id="b-listings">
         <h4>My Listings <span class="rr">publish / edit / delete</span></h4>
         <button class="btn-line ok" onclick="bizNewForm()">Add new listing</button>
         <div class="newopform" id="bizNewForm">
@@ -347,7 +447,7 @@
         </div>
         <div id="bizListings" style="margin-top:10px"></div>
       </div>
-      <div class="panel">
+      <div class="panel" id="b-ssm">
         <h4>SSM Registration <span class="rr">verify your business</span></h4>
         <div id="bizSsmList"></div>
         <label class="uploadzone">
@@ -359,6 +459,8 @@
       </div>
     </div>
   </section>
+  </div>
+  </div>
 
   <!-- OPERATORS -->
   <section class="ops-sec" id="sec-ops">
@@ -382,11 +484,36 @@
     </div>
   </section>
 
-  <footer>
-    <span class="jj-logo lg" data-logo style="display:flex; margin:0 auto 10px"></span>
-    <b>Jelajah Johor</b> · Johor Innovation Challenge — Problem Statement 4: Connecting visitors in Johor<br>
-    <span class="footer-motto" data-i18n="footerMotto">Menyusuri Rel, Menyingkap Warisan.</span><br>
-    <span style="font-size:11px; display:block; margin-top:8px" data-i18n="footerNote">Demonstration prototype: bookings, feeds and statistics shown are simulated demo data. Not an official Tourism Johor or government product, and not endorsed by any government agency.</span>
+  <footer class="site-footer">
+    <div class="footer-in">
+      <div class="f-col f-brand">
+        <div class="jj-brand"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span></div>
+        <p>Menyusuri Rel, Menyingkap Warisan.</p>
+        <p class="f-small">Discover Johor's heritage, food and local businesses along the ETS line — planned around the time you actually have.</p>
+      </div>
+      <div class="f-col">
+        <h5 data-i18n="fExplore">Explore Johor</h5>
+        <a href="#sec-railmap" data-i18n="navMap">Rail Map</a>
+        <a href="#sec-ops" data-i18n="navMarket">Marketplace</a>
+        <a href="#sec-transit" data-i18n="navTransit">Departures</a>
+      </div>
+      <div class="f-col">
+        <h5 data-i18n="fPlan">Plan Your Journey</h5>
+        <a href="#sec-journey" data-i18n="navJourney">Journey Designer</a>
+        <a href="#sec-passport" data-i18n="navPassport">Jelajah Passport</a>
+      </div>
+      <div class="f-col">
+        <h5 data-i18n="fBiz">Business &amp; Community</h5>
+        <a onclick="swapAuth('register'); document.getElementById('authOvl')?.classList.add('open')" style="cursor:pointer" data-i18n="fRegister">Register your business</a>
+        <a onclick="swapAuth('login'); document.getElementById('authOvl')?.classList.add('open')" style="cursor:pointer" data-i18n="fOwnerLogin">Business owner login</a>
+      </div>
+      <div class="f-col">
+        <h5 data-i18n="fAbout">About</h5>
+        <p class="f-small">A Johor Innovation Challenge concept — Problem Statement 4.</p>
+        <p class="f-small" data-i18n="footerNote">Demonstration prototype: bookings, feeds and statistics shown are simulated demo data. Not an official Tourism Johor or government product, and not endorsed by any government agency.</p>
+      </div>
+    </div>
+    <div class="footer-base">© 2026 Jelajah Johor · Menyusuri Rel, Menyingkap Warisan.</div>
   </footer>
 </div>
 
