@@ -227,32 +227,17 @@ export function viewExplore(app) {
     <div class="sub">Select a station on the corridor — the destination panel below updates instantly.</div></div>
   <section style="padding-top:24px">
     <div class="container">
-      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:32px">
-        <img src="route.png" alt="ETS route" style="border-radius:8px;max-width:900px;margin:0 auto">
-        <div style="font-size:13px;color:var(--mut);margin-top:16px;text-align:center">Demonstration route graphic · simplified pattern — confirm live times on the departures board</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;justify-content:center">
-          ${stations.map(s => `<button class="btn btn-sm ${s.id === state.station ? 'btn-dark' : 'btn-ghost'}" data-act="sel-station" data-id="${s.id}">${s.name}</button>`).join('')}
+      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:28px 28px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;padding:0 6px">
+          <div><b style="font-size:15px">Interactive ETS Explorer</b>
+          <div style="font-size:12.5px;color:var(--mut)">Drag the train, click a station or press play — the destination panel updates on arrival.</div></div>
+          <span class="mchip">SIMULATION</span>
         </div>
+        <div id="trainMount"></div>
       </div>
       <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px" class="explore-grid">
-        <div class="card" style="padding:26px">
-          <div class="kicker">Destination overview</div>
-          <h2 style="font-family:var(--font-display);font-weight:400;font-size:34px;color:var(--navy);margin:4px 0 2px">${esc(st.name)}</h2>
-          <div style="font-size:13px;color:var(--mut)">${esc(st.district)} · ${eta && eta.mins > 0 ? fmtDuration(eta.mins) + ' from JB · RM ' + eta.fare : 'origin'} · ${nextDepartures(st.id, 1)[0] ? 'next departure ' + nextDepartures(st.id, 1)[0].svc + ' ' + nextDepartures(st.id, 1)[0].time : ''}</div>
-          <p style="font-size:14.5px;color:var(--ink2);line-height:1.7;margin-top:14px">${esc(st.gems)}</p>
-          <div style="display:flex;gap:10px;margin-top:18px">
-            <button class="btn btn-dark" data-act="plan-station" data-id="${st.id}">Plan my journey here</button>
-            <button class="btn btn-ghost" data-act="stamp" data-id="${st.id}">Add passport stamp</button>
-          </div>
-        </div>
-        <div class="card" style="padding:26px">
-          <div class="kicker">Nearby operators</div>
-          ${operators.filter(o => o.station_id === st.id && o.status === 'live').map(o => `
-            <div style="padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer" data-act="detail" data-id="${o.id}">
-              <b style="font-size:14px">${esc(o.name)}</b>
-              <div style="font-size:12.5px;color:var(--mut);margin-top:2px">${o.category} · ${esc(o.price_display)} · ${o.rating ? '★ ' + o.rating : 'no reviews yet'}</div>
-            </div>`).join('') || '<p style="font-size:13px;color:var(--mut)">No verified operators here yet.</p>'}
-        </div>
+        <div class="card" style="padding:26px" id="destPanel"></div>
+        <div class="card" style="padding:26px" id="opsPanel"></div>
       </div>
       <div class="route-ref" style="margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
@@ -592,5 +577,33 @@ export function renderFeed(el) {
     <div class="ft">${f.text}<div class="fm">${esc(f.meta ?? '')} · ${esc(f.at)}</div></div></div>`).join('');
 }
 
+export function fillDestPanel(st) {
+  const eta = railEtas().find(e => e.id === st.id);
+  const panel = document.getElementById('destPanel');
+  if (!panel) return;
+  panel.innerHTML = `
+    <div class="kicker">Destination overview</div>
+    <h2 style="font-family:var(--font-display);font-weight:400;font-size:34px;color:var(--navy);margin:4px 0 2px">${esc(st.name)}</h2>
+    <div style="font-size:13px;color:var(--mut)">${esc(st.district)} · ${eta && eta.mins > 0 ? fmtDuration(eta.mins) + ' from JB · RM ' + eta.fare : 'origin'} · ${nextDepartures(st.id, 1)[0] ? 'next departure ' + nextDepartures(st.id, 1)[0].svc + ' ' + nextDepartures(st.id, 1)[0].time : ''}</div>
+    <p style="font-size:14.5px;color:var(--ink2);line-height:1.7;margin-top:14px">${esc(st.gems)}</p>
+    <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+      <button class="btn btn-dark" data-act="plan-station" data-id="${st.id}">Plan my journey here</button>
+      <button class="btn btn-ghost" data-act="stamp" data-id="${st.id}">Add passport stamp</button>
+    </div>`;
+  const opsPanel = document.getElementById('opsPanel');
+  if (opsPanel) {
+    const here = operators.filter(o => o.station_id === st.id && o.status === 'live');
+    opsPanel.innerHTML = `<div class="kicker">Nearby operators</div>` + (here.length ? here.map(o => `
+      <div style="padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer" data-act="detail" data-id="${o.id}">
+        <b style="font-size:14px">${esc(o.name)}</b>
+        <div style="font-size:12.5px;color:var(--mut);margin-top:2px">${o.category} · ${esc(o.price_display)} · ${o.rating ? '★ ' + o.rating : 'no reviews yet'}</div>
+      </div>`).join('') : '<p style="font-size:13px;color:var(--mut)">No verified operators here yet.</p>');
+    // rebind detail clicks inside opsPanel
+    opsPanel.querySelectorAll('[data-act="detail"]').forEach(el => el.addEventListener('click', () =>
+      document.dispatchEvent(new CustomEvent('app-detail', { detail: el.dataset.id }))));
+  }
+}
+
 export { destCard, guideModal, detailModal, bookModal, chatGo, renderWizard };
+export { mountTrain } from './train.js';
 export function rerenderWizard() { renderWizard(); if (onWizardRender) onWizardRender(document.getElementById('wizRoot')); }

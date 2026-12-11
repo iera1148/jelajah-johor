@@ -20,7 +20,20 @@ function route() {
 function render() {
   window.scrollTo({ top: 0 });
   if (V.state.route === 'home') V.viewHome(app);
-  else if (V.state.route === 'explore') V.viewExplore(app);
+  else if (V.state.route === 'explore') {
+    V.viewExplore(app);
+    import('./train.js').then(T => {
+      const mount = document.getElementById('trainMount');
+      if (mount) {
+        if (window.__trainApi?.destroy) window.__trainApi.destroy();
+        window.__trainApi = T.mountTrain(mount, { onSelect: (st, arrival) => {
+          V.state.station = st.id;
+          V.fillDestPanel(st);
+          bindActions(document.getElementById('destPanel'));
+        } });
+      }
+    });
+  }
   else if (V.state.route === 'journey') V.viewJourney(app);
   else if (V.state.route === 'experiences') V.viewExperiences(app);
   else if (V.state.route === 'trips') V.viewTrips(app);

@@ -188,3 +188,66 @@ body.night footer.site{background:#0a0e14}
   section{overflow-x:clip}
   .explore-grid, .jd-grid{grid-template-columns:1fr !important}
 }
+
+/* ============================================================
+   ALIGNMENT REFINEMENT (v2.1)
+   ============================================================ */
+/* unify section rhythm */
+section{padding:64px 0}
+section.tight{padding:36px 0}
+.sec-head{margin-bottom:32px}
+.sec-head h2,.sec-head .sub{max-width:640px}
+.page-head{padding:44px 0 4px}
+
+/* card grids: equal heights everywhere */
+.xgrid,.three{align-items:stretch}
+.card{display:flex;flex-direction:column}
+.card .kicker{margin-bottom:10px}
+/* buttons inside cards aligned */
+.ocard,.xcard .foot{align-items:center}
+
+/* operator band: equalise columns */
+.ops-band > div{min-width:0}
+
+/* portal KPI cards equal */
+.portal .card{height:100%}
+
+/* feed rows consistent height */
+.feed-item{min-height:58px;align-items:center}
+
+/* header: consistent control heights, logo baseline */
+.icon,.hamb{height:36px}
+.btn-account{height:36px;display:inline-flex;align-items:center}
+
+/* hero container margins match .container grid */
+.hero .container{padding-left:32px;padding-right:32px}
+@media(max-width:640px){.hero .container{padding-left:20px;padding-right:20px}}
+
+/* ============ TRAIN EXPLORER ============ */
+.train-stage{position:relative; user-select:none; touch-action:pan-y}
+.train-controls{
+  display:flex; align-items:center; gap:10px; padding:14px 8px 6px; flex-wrap:wrap;
+}
+.tbtn{
+  background:#fff; border:1.5px solid var(--line2); border-radius:8px; padding:8px 14px;
+  font-size:12.5px; font-weight:700; color:var(--navy); transition:.15s; white-space:nowrap;
+}
+.tbtn:hover{border-color:var(--navy)}
+.tbtn.tplay{background:var(--navy); color:#fff; border-color:var(--navy)}
+.tbtn.tplay:hover{background:var(--navy-deep)}
+.tread{font-size:12px; font-weight:700; color:var(--mut); margin-left:auto; font-family:'Inter',sans-serif; white-space:nowrap}
+#tSlider{flex:1; min-width:140px; accent-color:var(--red); height:4px}
+.train-note{font-size:11px; color:var(--mut2); padding:2px 8px 10px}
+.tstat text{pointer-events:none}
+@media(max-width:640px){
+  .tread{margin-left:0; width:100%}
+  #tSlider{min-width:100%}
+  .train-controls{gap:8px}
+}
+@media(prefers-reduced-motion: reduce){
+  /* keep the control usable; the tick loop already slows to a crawl under reduced motion */
+}
+
+/* hard clamp page width: any accidental overflow is clipped, never scrolls the page */
+html, body { max-width: 100%; overflow-x: clip; }
+.train-stage { overflow: hidden; }
