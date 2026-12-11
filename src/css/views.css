@@ -1,0 +1,71 @@
+/* ============================================================
+   JELAJAH JOHOR — MULTI-VIEW ROUTER LAYOUT (v8)
+   body[data-page] shows only that view's sections.
+   Loads after media.css.
+   ============================================================ */
+
+/* default: show nothing page-specific until router sets data-page.
+   Use :not() fallback so pre-hydration flash is minimal. */
+body:not([data-page]) [data-page]{display:none}
+
+section[data-page],
+div[data-page].participate{display:none}
+body[data-page="home"] [data-page="home"],
+body[data-page="explore"] [data-page="explore"],
+body[data-page="journey"] [data-page="journey"],
+body[data-page="marketplace"] [data-page="marketplace"],
+body[data-page="passport"] [data-page="passport"]{display:block}
+body[data-page="home"] [data-page="home"]{display:block}
+body[data-page="explore"] [data-page="explore"]{display:block}
+body[data-page="journey"] [data-page="journey"]{display:block}
+body[data-page="marketplace"] [data-page="marketplace"]{display:block}
+body[data-page="passport"] [data-page="passport"]{display:block}
+
+/* page-head: consistent view intro */
+.page-head{max-width:1240px; margin:36px auto 0; padding:0 28px}
+@media(max-width:560px){ .page-head{margin-top:24px; padding:0 18px} }
+
+/* map section margins inside explore view */
+body[data-page="explore"] .map-sec{margin-top:0}
+
+/* journey view spacing */
+body[data-page="journey"] .ai-sec{margin-top:8px}
+
+/* marketplace view */
+body[data-page="marketplace"] .ops-sec{margin-top:8px}
+body[data-page="marketplace"] .travel-sec{margin-top:48px; max-width:1240px; margin-left:auto; margin-right:auto; padding:0 28px}
+@media(max-width:560px){ body[data-page="marketplace"] .travel-sec{padding:0 18px} }
+
+/* passport view */
+body[data-page="passport"] .travel-sec{margin-top:8px}
+
+/* participate band (home only) */
+.participate{max-width:1240px; margin:64px auto 0; padding:0 28px}
+.part-in{
+  display:flex; align-items:center; gap:28px; justify-content:space-between; flex-wrap:wrap;
+  background:var(--johor-navy); border-radius:14px; padding:36px 40px; color:#fff;
+}
+.part-in h2{font-family:var(--font-display); font-weight:400; font-size:26px; margin-bottom:8px}
+.part-in p{font-size:14px; color:#c9d2df; max-width:560px; line-height:1.6; margin:0}
+.part-in .cta-primary{background:var(--johor-red); flex-shrink:0}
+@media(max-width:640px){
+  .participate{padding:0 18px}
+  .part-in{padding:28px 22px}
+  .part-in .cta-primary{width:100%}
+}
+
+/* home view rhythm */
+body[data-page="home"] .map-sec{display:none !important} /* explorer lives on Explore view; home shows hero → impact → participate */
+body[data-page="home"] .impact{margin-top:64px}
+body[data-page="home"] .divider{display:none}
+
+/* hero shorter on home view */
+body[data-page="home"] .hero-in{padding:72px 28px 64px}
+
+/* hide home-only impact cards' overflow */
+body[data-page="home"] .travel-sec[data-page="marketplace"]{display:none !important}
+
+/* workspace shells unaffected */
+body.appmode [data-page]{display:block !important}
+body.appmode .page-head{display:none !important}
+body.appmode .participate{display:none !important}

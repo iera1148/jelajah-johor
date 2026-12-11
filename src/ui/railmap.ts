@@ -169,7 +169,7 @@ function openStationDetails(stationId: string): void {
     </div>
 
     <div class="guide-actions">
-      <button class="btn-primary guide-act" onclick="document.getElementById('stDetailOvl').remove(); JB.nlFill(document.querySelector('#nlbox .nlchip')); JB.nlGo()">Plan a visit here</button>
+      <button class="btn-primary guide-act" onclick="document.getElementById('stDetailOvl').remove(); location.hash='journey'; const inp=document.getElementById('nlInput'); if(inp){inp.value='a day in ${s.name}, ${s.district}';} setTimeout(()=>{ JB.nlGo(); },300)">Plan a visit here</button>
       <button class="btn-line guide-act" onclick="document.getElementById('stDetailOvl').remove(); document.getElementById('sec-ops').scrollIntoView({behavior:'smooth'}); const d=document.getElementById('opDistrict'); if(d){d.value='${s.district}'; JB.renderOperators();}">Browse marketplace</button>
     </div>
     <div class="guide-note">Travel times shown are approximate journey durations from JB Sentral on the modelled ETS pattern — confirm live times on the departures board.</div>

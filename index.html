@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="public/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="dist/css/jelajah.css">
+<link rel="stylesheet" href="dist/css/jelajah.css?v=8">
 </head>
 <body class="light">
 <div class="progressbar" id="pbar"></div>
@@ -18,11 +18,10 @@
     <div class="topbar-in">
       <a class="brand jj-brand" href="#top"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span></a>
       <nav class="topnav" id="topnav">
-        <a href="#sec-journey" data-i18n="navJourney">Journey Designer</a>
-        <a href="#sec-railmap" data-i18n="navMap">Rail Map</a>
-        <a href="#sec-transit" data-i18n="navTransit">Departures</a>
-        <a href="#sec-ops" data-i18n="navMarket">Marketplace</a>
-        <a href="#sec-passport" data-i18n="navPassport">Passport</a>
+        <a href="#journey" data-i18n="navJourney">Journey Designer</a>
+        <a href="#explore" data-i18n="navMap">Explore</a>
+        <a href="#marketplace" data-i18n="navMarket">Marketplace</a>
+        <a href="#passport" data-i18n="navPassport">Passport</a>
       </nav>
       <div class="topbar-actions">
         <button class="iconbtn" id="themeBtn" onclick="toggleTheme()" title="Dark / Light mode" aria-label="Toggle dark mode">🌙</button>
@@ -37,16 +36,15 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#sec-journey" data-i18n="navJourney">Journey Designer</a>
-      <a href="#sec-railmap" data-i18n="navMap">Rail Map</a>
-      <a href="#sec-transit" data-i18n="navTransit">Departures</a>
-      <a href="#sec-ops" data-i18n="navMarket">Marketplace</a>
-      <a href="#sec-passport" data-i18n="navPassport">Passport</a>
+      <a href="#journey" data-i18n="navJourney">Journey Designer</a>
+      <a href="#explore" data-i18n="navMap">Explore</a>
+      <a href="#marketplace" data-i18n="navMarket">Marketplace</a>
+      <a href="#passport" data-i18n="navPassport">Passport</a>
     </div>
   </header>
 
   <!-- HERO -->
-  <section class="hero hero-cinema" id="top">
+  <section class="hero hero-cinema" id="top" data-page="home">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-in">
@@ -54,8 +52,8 @@
         <h1 data-i18n="heroTitle">Discover Johor,<br>One Stop at a Time.</h1>
         <p class="sub" data-i18n="heroSub">Discover Johor's heritage, local flavours and unforgettable experiences along your ETS journey.</p>
         <div class="hero-cta">
-          <button class="cta cta-primary" onclick="document.getElementById('nlInput')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('nlInput')?.focus(),600)" data-i18n="heroCta1">Plan my journey</button>
-          <a class="cta cta-ghost" href="#sec-ops" data-i18n="heroCta2">Explore destinations</a>
+          <button class="cta cta-primary" onclick="location.hash='journey'; setTimeout(()=>document.getElementById('nlInput')?.focus(),400)" data-i18n="heroCta1">Plan my journey</button>
+          <a class="cta cta-ghost" href="#marketplace" data-i18n="heroCta2">Explore destinations</a>
         </div>
         <div class="hero-route">
           <span>JB Sentral</span><i></i><span>Kulai</span><i></i><span>Kluang</span><i></i><span>Batu Pahat</span><i></i><span>Muar</span><i></i><span>Segamat</span><i></i><span>Gemas</span>
@@ -65,9 +63,11 @@
   </section>
 
   <!-- RAIL MAP -->
-  <section class="map-sec" id="sec-railmap">
-    <div class="sec-tag" data-i18n="secLine">The Line</div>
-    <div class="sec-title" data-i18n="secLineT">One train line. Seven gateway towns.</div>
+  <section class="page-head" data-page="explore">
+    <div class="sec-tag" data-i18n="navMap">Explore</div>
+    <div class="sec-title" data-i18n="secLineT">One Railway Line. Seven Towns to Discover.</div>
+  </section>
+  <section class="map-sec" id="sec-railmap" data-page="explore">
     <div class="rail">
       <div class="railline" id="railline">
         <div class="track"></div>
@@ -91,7 +91,11 @@
   </section>
 
   <!-- LIVE DEPARTURES + PASSPORT -->
-  <section class="travel-sec" id="sec-transit">
+  <section class="page-head" data-page="passport">
+    <div class="sec-tag" data-i18n="secTransit">Your Travel Tools</div>
+    <div class="sec-title" data-i18n="secTransitT">Departures and your Jelajah Passport</div>
+  </section>
+  <section class="travel-sec" id="sec-transit" data-page="passport">
     <div class="sec-tag" style="text-align:center" data-i18n="secTransit">Live Transit</div>
     <div class="sec-title" style="text-align:center" data-i18n="secTransitT">Plan around the real timetable</div>
     <div class="travel-grid">
@@ -112,7 +116,11 @@
   </section>
 
   <!-- AI CONCIERGE -->
-  <section class="ai-sec" id="sec-journey">
+  <section class="page-head" data-page="journey">
+    <div class="sec-tag" data-i18n="secExp">AI Journey Designer</div>
+    <div class="sec-title" data-i18n="secExpT">Tell Jelajah your time — it plans the rest</div>
+  </section>
+  <section class="ai-sec" id="sec-journey" data-page="journey">
     <div class="sec-tag" style="text-align:center" data-i18n="secExp">The Experience</div>
     <div class="sec-title" style="text-align:center" data-i18n="secExpT">Meet Jelajah — your AI journey designer</div>
     <div class="ai-card">
@@ -148,7 +156,7 @@
   </section>
 
   <!-- IMPACT -->
-  <section class="impact">
+  <section class="impact" data-page="home">
     <div class="sec-tag" style="text-align:center" data-i18n="secWhy">Why It Matters</div>
     <div class="sec-title" style="text-align:center" data-i18n="secWhyT">Every itinerary redirects spending</div>
     <div class="igrid">
@@ -162,7 +170,7 @@
   <div class="divider"></div>
 
   <!-- LIVE ACTIVITY FEED -->
-  <section class="travel-sec">
+  <section class="travel-sec" data-page="marketplace">
     <div class="feedwrap">
       <h4><span data-i18n="feedTitle">Live on the Line</span> <span class="flive">● SIMULATED</span></h4>
       <div style="font-size:12px; color:var(--muted)" data-i18n="feedNote">Bookings and passport stamps happening across the corridor right now (simulated stream from DB activity)</div>
@@ -430,7 +438,11 @@
   </div>
 
   <!-- OPERATORS -->
-  <section class="ops-sec" id="sec-ops">
+  <section class="page-head" data-page="marketplace">
+    <div class="sec-tag" data-i18n="secMkt">Marketplace</div>
+    <div class="sec-title" data-i18n="secMktT">Hidden gems, now visible</div>
+  </section>
+  <section class="ops-sec" id="sec-ops" data-page="marketplace">
     <div class="sec-tag" style="text-align:center" data-i18n="secMkt">The Marketplace</div>
     <div class="sec-title" style="text-align:center" data-i18n="secMktT">Hidden gems, now visible</div>
     <div class="searchbar">
@@ -451,6 +463,16 @@
     </div>
   </section>
 
+  <section class="participate" data-page="home">
+    <div class="part-in">
+      <div>
+        <h2 data-i18n="partTitle">Run a local experience?</h2>
+        <p data-i18n="partSub">Join Jelajah Johor and put your leisure or educational experience in front of visitors arriving at your nearest ETS station. Registration is free; listings go live after a simple review.</p>
+      </div>
+      <button class="cta cta-primary" onclick="swapAuth('register'); document.getElementById('authOvl')?.classList.add('open')">List your business</button>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="footer-in">
       <div class="f-col f-brand">
@@ -460,14 +482,14 @@
       </div>
       <div class="f-col">
         <h5 data-i18n="fExplore">Explore Johor</h5>
-        <a href="#sec-railmap" data-i18n="navMap">Rail Map</a>
-        <a href="#sec-ops" data-i18n="navMarket">Marketplace</a>
-        <a href="#sec-transit" data-i18n="navTransit">Departures</a>
+        <a href="#explore" data-i18n="navMap">Explore</a>
+        <a href="#marketplace" data-i18n="navMarket">Marketplace</a>
+        <a href="#passport" data-i18n="navTransit">Passport</a>
       </div>
       <div class="f-col">
         <h5 data-i18n="fPlan">Plan Your Journey</h5>
-        <a href="#sec-journey" data-i18n="navJourney">Journey Designer</a>
-        <a href="#sec-passport" data-i18n="navPassport">Jelajah Passport</a>
+        <a href="#journey" data-i18n="navJourney">Journey Designer</a>
+        <a href="#passport" data-i18n="navPassport">Jelajah Passport</a>
       </div>
       <div class="f-col">
         <h5 data-i18n="fBiz">Business &amp; Community</h5>
@@ -567,7 +589,7 @@
   </div>
 </div>
 
-<script type="module" src="dist/js/main.js"></script>
+<script type="module" src="dist/js/main.js?v=8"></script>
 <script>
   // Legacy-name bridge: markup handlers now call the typed module API.
   // (Window adapter is installed by src/ui/app.ts as window.JB; we alias old names.)

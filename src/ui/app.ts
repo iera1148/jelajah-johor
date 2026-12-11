@@ -143,6 +143,7 @@ export function setRole(role: 'public' | 'gov' | 'biz'): void {
 }
 
 export function exitAppMode(): void {
+  location.hash = 'home'; // return to the public home view
   document.body.classList.remove('appmode', 'gov-theme', 'biz-theme');
   document.getElementById('appbar-gov')?.style.setProperty('display', '');
   document.getElementById('appbar-biz')?.style.setProperty('display', '');

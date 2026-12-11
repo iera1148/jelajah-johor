@@ -7,12 +7,21 @@ import { bootConcierge, initDeps, initFeed, renderPassport, renderGov, renderBiz
 import { buildRailMap, startTrainIdle } from './ui/railmap.js';
 import { renderOperators } from './ui/app.js';
 import { logoSvg } from './ui/logo.js';
+import { initRouter } from './ui/router.js';
 import './ui/app.js';
 
 /* ---------- boot ---------- */
 function boot(): void {
   initTheme();
   initLang();
+  initRouter();
+  // re-render dynamic sections when entering their view (layout widths change)
+  document.addEventListener('pagechange', (e) => {
+    const jb = (window as unknown as { JB?: Record<string, () => void> }).JB;
+    const page = (e as CustomEvent).detail as string;
+    if (page === 'marketplace') jb?.renderOperators?.();
+    if (page === 'explore') jb?.renderPassport?.();
+  });
   initProgressBar();
   // original Jelajah Johor project logo — header, footer, passport, dashboards, auth
   document.querySelectorAll<HTMLElement>('[data-logo]').forEach(slot => { slot.innerHTML = logoSvg(); });
