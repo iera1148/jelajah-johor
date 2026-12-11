@@ -28,12 +28,17 @@
     <div class="h-badge"><span class="pulse"></span> PROBLEM STATEMENT 4 · TOURISM, HOSPITALITY &amp; MICE</div>
     <h1 data-i18n="heroTitle">Johor doesn't end<br>where the city <span class="grad">does.</span></h1>
     <p class="sub" data-i18n="heroSub">Dari Johor Bahru hingga Gemas — <b style="color:var(--gold)">Jelajah Seluruh Johor</b>. The first AI journey designer built around <b style="color:var(--gold)">dwell time</b>, turning free hours between ETS rides, hospital visits and meetings into real spending at verified small operators along the line.</p>
+    <div class="hero-cta">
+      <button class="cta cta-primary" onclick="document.getElementById('nlInput')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('nlInput')?.focus(),600)" data-i18n="heroCta1">✦ Design my journey</button>
+      <a class="cta cta-ghost" href="#sec-ops" data-i18n="heroCta2">Explore the line ↓</a>
+    </div>
     <div class="stats">
       <div class="stat"><div class="n" id="st1">0</div><div class="l" data-i18n="statTowns">Towns connected on the ETS line</div></div>
       <div class="stat"><div class="n" id="st2">0</div><div class="l" data-i18n="statOps">Verified small operators</div></div>
       <div class="stat"><div class="n" id="st3">0</div><div class="l" data-i18n="statRouted">RM routed to rural operators</div></div>
       <div class="stat"><div class="n" id="st4">0</div><div class="l" data-i18n="statUplift">Avg. operator income uplift</div></div>
     </div>
+    <div class="stat-note" data-i18n="statNote">Illustrative pilot figures (demo data) — not official statistics.</div>
 
     <!-- Johor heritage ticker -->
     <div class="jticker">
@@ -69,7 +74,7 @@
     <div class="sec-title" style="text-align:center" data-i18n="secTransitT">Plan around the real timetable</div>
     <div class="travel-grid">
       <div class="depboard">
-        <h4><span data-i18n="depTitle">🚆 ETS Departures</span> <span class="live-lbl">● LIVE</span></h4>
+        <h4><span data-i18n="depTitle">🚆 ETS Departures</span> <span class="live-lbl">● DEMO FEED</span></h4>
         <div style="font-size:12px; color:var(--muted)" data-i18n="depNote">Real KTM ETS pattern (from DB) · countdowns update every second</div>
         <select id="depStation" onchange="renderDeps()"></select>
         <div id="depList" style="margin-top:8px"></div>
@@ -92,7 +97,7 @@
       <div class="ai-head">
         <div class="ai-orb"></div>
         <div><div class="t" data-i18n="aiTitle">Jelajah AI</div><div class="s" data-i18n="aiSub">Dwell-time itinerary engine · ETS timetable synced</div></div>
-        <div class="ai-status"><span class="d"></span> <span data-i18n="aiLive">LIVE</span></div>
+        <div class="ai-status"><span class="d"></span> <span data-i18n="aiLive">RULE-BASED DEMO</span></div>
       </div>
       <div class="chatbody" id="chatbody"></div>
       <div class="quickrow" id="quickrow"></div>
@@ -137,7 +142,7 @@
   <!-- LIVE ACTIVITY FEED -->
   <section class="travel-sec">
     <div class="feedwrap">
-      <h4><span data-i18n="feedTitle">⚡ Live on the Line</span> <span class="flive">● REAL-TIME</span></h4>
+      <h4><span data-i18n="feedTitle">⚡ Live on the Line</span> <span class="flive">● SIMULATED</span></h4>
       <div style="font-size:12px; color:var(--muted)" data-i18n="feedNote">Bookings and passport stamps happening across the corridor right now (simulated stream from DB activity)</div>
       <div class="feed" id="liveFeed"></div>
     </div>
@@ -400,7 +405,8 @@
 
   <footer>
     <b>Jelajah Johor</b> · Johor Innovation Challenge — Problem Statement 4: Connecting visitors in Johor<br>
-    Discover Johor by dwell time, not destination.
+    Discover Johor by dwell time, not destination.<br>
+    <span style="font-size:11px; display:block; margin-top:8px" data-i18n="footerNote">Demonstration prototype: bookings, feeds and statistics shown are simulated demo data. Not an official Tourism Johor or government product, and not endorsed by any government agency.</span>
   </footer>
 </div>
 

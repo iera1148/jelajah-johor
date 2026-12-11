@@ -25,7 +25,10 @@ export function applyTheme(theme: Theme): void {
   document.body.classList.toggle('night', theme === 'night');
   document.body.classList.toggle('light', theme !== 'night');
   const btn = document.getElementById('themeBtn');
-  if (btn) btn.textContent = theme === 'night' ? '☀️' : '🌙';
+  if (btn) {
+    btn.textContent = theme === 'night' ? '☀️' : '🌙';
+    btn.title = theme === 'night' ? 'Day mode' : 'Night mode';
+  }
   try { localStorage.setItem(THEME_KEY, theme); } catch { /* private mode */ }
 }
 
