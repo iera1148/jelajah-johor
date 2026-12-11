@@ -8,6 +8,7 @@ import { buildRailMap, startTrainIdle } from './ui/railmap.js';
 import { renderOperators } from './ui/app.js';
 import { logoSvg } from './ui/logo.js';
 import { initRouter } from './ui/router.js';
+import './ui/wizard.js';
 import './ui/app.js';
 
 /* ---------- boot ---------- */

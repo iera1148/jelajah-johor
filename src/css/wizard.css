@@ -1,0 +1,86 @@
+/* ============================================================
+   JELAJAH JOHOR 2.0 — JOURNEY WIZARD
+   Step-based planner + launcher card. Loads after polish.css.
+   ============================================================ */
+
+/* launcher card in Journey view */
+.wiz-launcher{
+  max-width:1240px; margin:0 auto 24px; padding:0 28px;
+  display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:32px; box-shadow:var(--shadow-sm);
+}
+.wl-title{font-family:var(--font-display); font-weight:400; font-size:30px; color:var(--johor-navy); margin:6px 0 8px}
+body.night .wl-title{color:var(--ink)}
+.wl-sub{font-size:14.5px; color:var(--muted); line-height:1.6; margin:0 0 20px; max-width:480px}
+.wl-steps{display:flex; flex-direction:column; gap:10px}
+.wl-step{
+  display:flex; align-items:center; gap:12px; font-size:13.5px; font-weight:600; color:var(--ink-soft);
+}
+.wl-step span{
+  width:26px; height:26px; border-radius:50%; background:var(--bg2); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--johor-navy);
+  flex-shrink:0;
+}
+.wl-step:last-child span{background:var(--johor-navy); color:#fff; border-color:var(--johor-navy)}
+@media(max-width:900px){ .wiz-launcher{grid-template-columns:1fr; gap:24px} }
+@media(max-width:560px){ .wiz-launcher{padding:24px 18px; margin:0 18px 24px} }
+
+/* wizard modal */
+.wiz{
+  width:600px; max-width:100%; max-height:88vh; overflow-y:auto;
+  background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:32px; box-shadow:var(--shadow-modal); position:relative; animation:rise .3s ease both;
+  font-family:var(--font-body);
+}
+@media(max-width:640px){
+  .wiz{width:100%; max-height:92vh; border-radius:16px 16px 0 0}
+  #wizOvl{align-items:flex-end; padding:0}
+}
+.wiz-head{display:flex; align-items:center; gap:14px; margin-bottom:22px}
+.wiz-steps{display:flex; gap:6px; flex:1}
+.wiz-dot{width:24px; height:4px; border-radius:2px; background:var(--line)}
+.wiz-dot.done{background:var(--johor-navy)}
+.wiz-progress{font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.5px}
+.wiz-title{font-family:var(--font-display); font-weight:400; font-size:26px; color:var(--johor-navy); margin:0 0 6px}
+body.night .wiz-title{color:var(--ink)}
+.wiz-sub{font-size:14px; color:var(--muted); margin:0 0 22px; line-height:1.6}
+.wiz-chiprow{display:flex; flex-wrap:wrap; gap:10px}
+.wiz-chip{
+  padding:11px 20px; border-radius:10px; border:1.5px solid var(--line); background:var(--card);
+  font-size:14px; font-weight:600; color:var(--ink); cursor:pointer; font-family:var(--font-body);
+  transition:all var(--t-fast);
+}
+.wiz-chip:hover{border-color:var(--johor-navy)}
+.wiz-chip.on{background:var(--johor-navy); border-color:var(--johor-navy); color:#fff}
+.wiz-cards{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.wiz-card{
+  text-align:left; padding:16px 18px; border-radius:12px; border:1.5px solid var(--line);
+  background:var(--card); cursor:pointer; font-family:var(--font-body); transition:all var(--t-fast);
+}
+.wiz-card b{display:block; font-size:14.5px; margin-bottom:4px; color:var(--ink)}
+.wiz-card span{font-size:12.5px; color:var(--muted); line-height:1.5}
+.wiz-card:hover{border-color:var(--johor-navy)}
+.wiz-card.on{border-color:var(--johor-navy); background:rgba(20,43,70,.04)}
+.wiz-card.on b{color:var(--johor-navy)}
+.wiz-field{margin-bottom:20px}
+.wiz-field label{
+  display:block; font-size:11px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:10px;
+}
+.wiz-nav{display:flex; justify-content:space-between; gap:12px; margin-top:26px}
+.wiz-nav .btn-primary{width:auto; padding:12px 26px}
+.wiz-nav .btn-line{padding:12px 20px}
+
+/* result */
+.wiz-result-head{margin-bottom:16px}
+.wiz-whypill{
+  display:inline-block; font-size:12.5px; color:var(--ink-soft); background:var(--bg2);
+  border:1px solid var(--line); border-radius:8px; padding:7px 12px; margin-top:6px; line-height:1.5;
+}
+.wiz-return{
+  font-size:12.5px; color:var(--green); font-weight:600; padding:10px 0 0;
+}
+.wiz-demo-note{font-size:11px; color:var(--muted); margin-top:14px; line-height:1.5}
+.wiz .btn-mini{border:1px solid var(--line); background:var(--card); color:var(--johor-navy); padding:5px 12px}
+.wiz .btn-mini:hover{border-color:var(--johor-navy)}

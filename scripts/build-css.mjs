@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = join(root, 'src', 'css');
 const outDir = join(root, 'dist', 'css');
 
-const ORDER = ['tokens.css', 'base.css', 'components.css', 'overrides.css', 'typography.css', 'clean.css', 'structure.css', 'media.css', 'views.css', 'polish.css'];
+const ORDER = ['tokens.css', 'base.css', 'components.css', 'overrides.css', 'typography.css', 'clean.css', 'structure.css', 'media.css', 'views.css', 'polish.css', 'wizard.css'];
 
 function bundle() {
   const files = readdirSync(srcDir).filter(f => f.endsWith('.css'))

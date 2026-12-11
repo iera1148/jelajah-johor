@@ -18,10 +18,10 @@
     <div class="topbar-in">
       <a class="brand jj-brand" href="#top"><span class="jj-logo" data-logo></span> <span class="brand-txt">Jelajah Johor</span></a>
       <nav class="topnav" id="topnav">
-        <a href="#journey" data-i18n="navJourney">Journey Designer</a>
-        <a href="#explore" data-i18n="navMap">Explore</a>
-        <a href="#marketplace" data-i18n="navMarket">Marketplace</a>
-        <a href="#passport" data-i18n="navPassport">Passport</a>
+        <a href="#explore" data-i18n="navExplore">Explore Johor</a>
+        <a href="#journey" data-i18n="navJourney">ETS Journey</a>
+        <a href="#marketplace" data-i18n="navMarket">Experiences</a>
+        <a href="#passport" data-i18n="navTrips">My Trips</a>
       </nav>
       <div class="topbar-actions">
         <button class="iconbtn" id="themeBtn" onclick="toggleTheme()" title="Dark / Light mode" aria-label="Toggle dark mode">🌙</button>
@@ -36,10 +36,11 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#journey" data-i18n="navJourney">Journey Designer</a>
+      <a href="#explore" data-i18n="navExplore">Explore Johor</a>
+        <a href="#journey" data-i18n="navJourney">ETS Journey</a>
       <a href="#explore" data-i18n="navMap">Explore</a>
       <a href="#marketplace" data-i18n="navMarket">Marketplace</a>
-      <a href="#passport" data-i18n="navPassport">Passport</a>
+      <a href="#passport" data-i18n="navTrips">My Trips</a>
     </div>
   </header>
 
@@ -121,8 +122,21 @@
     <div class="sec-title" data-i18n="secExpT">Tell Jelajah your time — it plans the rest</div>
   </section>
   <section class="ai-sec" id="sec-journey" data-page="journey">
-    <div class="sec-tag" style="text-align:center" data-i18n="secExp">The Experience</div>
-    <div class="sec-title" style="text-align:center" data-i18n="secExpT">Meet Jelajah — your AI journey designer</div>
+    <div class="wiz-launcher">
+      <div class="wl-copy">
+        <div class="sec-tag">AI DWELL-TIME JOURNEY DESIGNER</div>
+        <h2 class="wl-title">Make the most of your time</h2>
+        <p class="wl-sub">Tell us your station, how long you have and what you enjoy — we'll build a realistic plan that gets you back in time.</p>
+        <button class="cta cta-primary" onclick="openJourneyWizard()">Start planning</button>
+      </div>
+      <div class="wl-steps">
+        <div class="wl-step"><span>1</span> Choose station</div>
+        <div class="wl-step"><span>2</span> Visit type</div>
+        <div class="wl-step"><span>3</span> Available time</div>
+        <div class="wl-step"><span>4</span> Interests</div>
+        <div class="wl-step"><span>5</span> Your journey</div>
+      </div>
+    </div>
     <div class="ai-card">
       <div class="ai-head">
         <div class="ai-orb"></div>
@@ -482,13 +496,13 @@
       </div>
       <div class="f-col">
         <h5 data-i18n="fExplore">Explore Johor</h5>
-        <a href="#explore" data-i18n="navMap">Explore</a>
-        <a href="#marketplace" data-i18n="navMarket">Marketplace</a>
+        <a href="#marketplace" data-i18n="navMarket">Experiences</a>
         <a href="#passport" data-i18n="navTransit">Passport</a>
       </div>
       <div class="f-col">
         <h5 data-i18n="fPlan">Plan Your Journey</h5>
-        <a href="#journey" data-i18n="navJourney">Journey Designer</a>
+        <a href="#explore" data-i18n="navExplore">Explore Johor</a>
+        <a href="#journey" data-i18n="navJourney">ETS Journey</a>
         <a href="#passport" data-i18n="navPassport">Jelajah Passport</a>
       </div>
       <div class="f-col">
