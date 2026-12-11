@@ -61,7 +61,7 @@ export const STRINGS: Record<Lang, Record<string, string>> = {
     footerMotto: 'Menyusuri Rel, Menyingkap Warisan.',
     hintRail: 'Ketik sebuah stesen untuk melihat apa yang tersembunyi di sana — kereta api akan membawa anda',
     secLine: 'Laluan',
-    secLineT: 'Satu laluan keretapi. Lapan dunia tersembunyi.',
+    secLineT: 'Satu laluan keretapi. Tujuh bandar persinggahan.',
     secTransit: 'Pengangkutan Langsung',
     secTransitT: 'Rancang berdasarkan jadual waktu sebenar',
     depTitle: 'Ketibaan ETS',

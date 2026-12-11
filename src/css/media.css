@@ -167,3 +167,44 @@ body.route-zoom *{backdrop-filter:none !important}
   .topnav a{padding:8px 10px; font-size:13px}
   .topbar-in{gap:16px}
 }
+
+/* ---------- official logo image ---------- */
+.jj-logo-img{height:38px; width:auto; display:block}
+.jj-logo.sm .jj-logo-img{height:30px}
+.jj-logo.lg .jj-logo-img{height:56px}
+.site-footer .jj-logo .jj-logo-img{filter:brightness(0) invert(1); height:30px}
+.passport h4 .jj-logo-img{height:24px}
+.ph-head .av .jj-logo-img{height:28px}
+@media(max-width:560px){ .jj-logo-img{height:30px} .jj-logo.lg .jj-logo-img{height:44px} }
+
+/* ---------- station destination guide ---------- */
+.stguide{width:640px}
+.guide-intro{font-size:13.5px; color:var(--muted); line-height:1.6; margin:6px 0 4px}
+.guide-section{margin-top:16px}
+.guide-label{
+  font-size:11px; letter-spacing:1.4px; font-weight:800; color:var(--muted);
+  text-transform:uppercase; margin-bottom:8px; display:flex; gap:6px; align-items:baseline;
+}
+.guide-label span{color:var(--johor-red); letter-spacing:0}
+body.night .guide-label span{color:var(--gold)}
+.guide-stop{cursor:pointer; border-bottom:1px solid var(--line); padding:12px 0}
+.guide-stop:hover{background:var(--bg2)}
+.guide-empty{
+  font-size:13px; color:var(--muted); background:var(--bg2);
+  border:1px dashed var(--line); border-radius:10px; padding:14px; line-height:1.5;
+}
+.guide-minis{display:flex; flex-wrap:wrap; gap:7px}
+.guide-mini{
+  background:var(--card); border:1px solid var(--line); border-radius:999px;
+  padding:7px 13px; font-size:12.5px; font-weight:700; color:var(--ink); cursor:pointer;
+  font-family:var(--font-body); transition:.15s; text-align:left;
+}
+.guide-mini:hover{border-color:var(--johor-navy); color:var(--johor-navy)}
+.guide-mini small{display:block; font-size:10px; color:var(--muted); font-weight:600}
+.guide-actions{display:flex; gap:9px; margin-top:18px; flex-wrap:wrap}
+.guide-actions .guide-act{flex:1; min-width:160px}
+.guide-note{font-size:11px; color:var(--muted); margin-top:12px; line-height:1.5}
+@media(max-width:640px){
+  .stguide{width:100%; max-height:88vh; border-radius:16px 16px 0 0}
+  #stDetailOvl{align-items:flex-end; padding:0}
+}

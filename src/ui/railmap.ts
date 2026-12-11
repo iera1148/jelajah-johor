@@ -66,7 +66,7 @@ export function startTrainIdle(): void {
   }, 3400);
 }
 
-/** Compact station popup: simple info + "More details" button. */
+/** Station popup: compact card that opens the destination guide. */
 function showStationPopup(
   s: Station,
   eta: { mins: number; fare: number } | undefined,
@@ -77,14 +77,14 @@ function showStationPopup(
   pop.id = 'stPop';
   const next = nextDepartures(s.id, 1)[0];
   pop.innerHTML = `
-    <button class="authx" title="Close">✕</button>
+    <button class="authx" title="Close" aria-label="Close">✕</button>
     <div class="stp-name">${s.name}</div>
     <div class="stp-eta">${eta && eta.mins > 0 ? `🚆 ${fmtDuration(eta.mins)} from JB · from RM ${eta.fare}` : '🚆 origin station'}${next ? ` · next train ${next.svc} at ${next.time}` : ''}</div>
     <div class="stp-gems">Highlights: ${s.gems}</div>
     <div class="stp-ops">${here.length
       ? `${here.length} verified operator${here.length > 1 ? 's' : ''} — ${here.slice(0, 2).map(o => o.name).join(', ')}${here.length > 2 ? ` +${here.length - 2} more` : ''}`
       : 'No verified operators here yet'}</div>
-    <button class="btn-primary stp-more">More details</button>`;
+    <button class="btn-primary stp-more">Explore ${s.district}</button>`;
   // On mobile the rail panel is a horizontal scroll container (and creates a
   // containing block for fixed children), so the popup is appended to body there.
   const mobile = window.matchMedia('(max-width: 640px)').matches;
@@ -97,33 +97,79 @@ function showStationPopup(
   });
 }
 
-/** Full detail page (modal) for a station's places. */
+/**
+ * Station destination guide — structured into Overview, Leisure, Education and
+ * Operators. All actions bind to existing functionality. No fabricated data:
+ * leisure/education groupings are derived from each operator's real category
+ * and description; stations without data show an honest empty state.
+ */
+const EDU_KEYWORDS = ['workshop', 'farm', 'homestay', 'heritage', 'walk', 'museum', 'craft', 'cultural', 'learning', 'orchard', 'production', 'traditional'];
+
+function isEducational(o: Operator): boolean {
+  const text = (o.description + ' ' + o.name + ' ' + o.category).toLowerCase();
+  return o.category === 'Culture' && EDU_KEYWORDS.some(k => text.includes(k));
+}
+
 function openStationDetails(stationId: string): void {
   const s = JDB.getStations().find(x => x.id === stationId);
   if (!s) return;
   const ops = JDB.getOperators({ status: 'live' }).filter(o => o.station_id === stationId);
   const etas2 = railEtas();
   const eta = etas2.find(e => e.id === stationId);
+  const leisure = ops.filter(o => !isEducational(o));
+  const education = ops.filter(o => isEducational(o));
+  const next = nextDepartures(s.id, 1)[0];
+
+  const opRow = (o: Operator): string => `
+    <div class="pw-stop guide-stop" onclick="JB.openOpDetail('${o.id}')">
+      <span class="pt" style="min-width:auto; padding-right:10px">${o.category}</span>
+      <span style="flex:1; min-width:0"><b>${o.name}</b><br>
+        <span style="font-size:12px; color:var(--muted)">${o.description}</span>
+        <span style="display:block; font-size:11px; color:var(--muted); margin-top:3px">
+          ${o.location ? '📍 ' + o.location + ' · ' : ''}${o.distance_km != null ? o.distance_km + ' km from station · ' : ''}${o.rating ? o.rating + '★ (' + o.review_count + ')' : 'No reviews yet'}
+        </span>
+      </span>
+      <span style="font-weight:800; white-space:nowrap">${o.price_display}</span>
+    </div>`;
+
+  const empty = (kind: string): string =>
+    `<div class="guide-empty">No ${kind} listings at this station yet — approved operators appear here as the network grows.</div>`;
+
   const modal = document.createElement('div');
   modal.className = 'ovl open';
   modal.id = 'stDetailOvl';
-  modal.innerHTML = `<div class="opdetail">
-    <button class="authx" onclick="document.getElementById('stDetailOvl').remove()">✕</button>
+  modal.innerHTML = `<div class="opdetail stguide">
+    <button class="authx" onclick="document.getElementById('stDetailOvl').remove()" aria-label="Close">✕</button>
     <div class="odhead">
       <div class="odthumb">🚉</div>
       <div><h3>${s.name} Station</h3>
-      <div class="odloc">${s.district} · ${eta && eta.mins > 0 ? `${fmtDuration(eta.mins)} from JB Sentral · from RM ${eta.fare}` : 'origin'}</div></div>
+      <div class="odloc">${s.district} · ${eta && eta.mins > 0 ? `${fmtDuration(eta.mins)} from JB Sentral · from RM ${eta.fare}` : 'origin station'}${next ? ` · next departure ${next.svc} ${next.time}` : ''}</div></div>
     </div>
-    <p style="font-size:13.5px; color:var(--muted); line-height:1.6">✨ Hidden gems: ${s.gems}</p>
-    <div style="font-size:12px; font-weight:800; letter-spacing:1px; color:var(--muted); margin:14px 0 8px">PLACES TO VISIT (${ops.length})</div>
-    ${ops.length ? ops.map(o => `
-      <div class="pw-stop" style="cursor:pointer" onclick="JB.openOpDetail('${o.id}')">
-        <span class="pt" style="min-width:auto; padding-right:10px">${o.category}</span>
-        <span style="flex:1"><b>${o.name}</b><br><span style="font-size:11.5px; color:var(--muted)">${o.description.slice(0, 90)}…</span></span>
-        <span style="font-weight:800; white-space:nowrap">${o.price_display}<br><span style="font-size:10.5px; color:var(--gold)">${o.rating ? o.rating + '★' : 'new'}</span></span>
-      </div>`).join('')
-      : '<div style="font-size:13px; color:var(--muted); padding:8px 0">No operators yet — first-mover opportunity. Onboarding teams focus here next.</div>'}
-    <button class="btn-primary" style="margin-top:16px" onclick="document.getElementById('stDetailOvl').remove()">Close</button>
+
+    <p class="guide-intro">${s.gems}</p>
+
+    <div class="guide-section">
+      <div class="guide-label">Leisure & Food <span>(${leisure.length})</span></div>
+      ${leisure.length ? leisure.map(opRow).join('') : empty('leisure')}
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-label">Educational & Heritage <span>(${education.length})</span></div>
+      ${education.length ? education.map(opRow).join('') : empty('educational')}
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-label">All Local Operators <span>(${ops.length})</span></div>
+      ${ops.length ? `<div class="guide-minis">${ops.map(o =>
+        `<button class="guide-mini" onclick="JB.openOpDetail('${o.id}')">${o.name}<small>${o.category}</small></button>`).join('')}</div>`
+      : empty('verified')}
+    </div>
+
+    <div class="guide-actions">
+      <button class="btn-primary guide-act" onclick="document.getElementById('stDetailOvl').remove(); JB.nlFill(document.querySelector('#nlbox .nlchip')); JB.nlGo()">Plan a visit here</button>
+      <button class="btn-line guide-act" onclick="document.getElementById('stDetailOvl').remove(); document.getElementById('sec-ops').scrollIntoView({behavior:'smooth'}); const d=document.getElementById('opDistrict'); if(d){d.value='${s.district}'; JB.renderOperators();}">Browse marketplace</button>
+    </div>
+    <div class="guide-note">Travel times shown are approximate journey durations from JB Sentral on the modelled ETS pattern — confirm live times on the departures board.</div>
   </div>`;
   document.body.appendChild(modal);
   modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
