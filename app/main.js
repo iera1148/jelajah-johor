@@ -1,8 +1,8 @@
 /** Jelajah Johor v2 — application entry: router + interactions + i18n + theme. */
 
-import { stations, operators } from './data.js';
-import { getSession, login, logout, isSaved, toggleSaved, savedCount, addStamp, stampCount, addRegistration, updateDB, getDB } from './store.js';
-import * as V from './views.js';
+import { stations, operators } from './data.js?v=38';
+import { getSession, login, logout, isSaved, toggleSaved, savedCount, addStamp, stampCount, addRegistration, updateDB, getDB } from './store.js?v=38';
+import * as V from './views.js?v=38';
 V.setWizardRenderHook(root => bindActions(root));
 
 const app = document.getElementById('app');
@@ -11,7 +11,6 @@ let lang = 'en';
 /* ---------- router ---------- */
 const ROUTES = ['home', 'explore', 'journey', 'experiences', 'trips'];
 function route() {
-  if (document.body.classList.contains('portal-mode')) return;
   const h = location.hash.replace('#', '');
   V.state.route = ROUTES.includes(h) ? h : 'home';
   document.querySelectorAll('#nav a, .mmenu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + V.state.route));
@@ -20,16 +19,17 @@ function route() {
 function render() {
   window.scrollTo({ top: 0 });
   if (V.state.route === 'home') V.viewHome(app);
+  if (window.__trainApi?.destroy) { window.__trainApi.destroy(); window.__trainApi = null; }
   else if (V.state.route === 'explore') {
     V.viewExplore(app);
-    import('./train.js').then(T => {
+    import('./train.js?v=38').then(T => {
       const mount = document.getElementById('trainMount');
       if (mount) {
         if (window.__trainApi?.destroy) window.__trainApi.destroy();
-        window.__trainApi = T.mountTrain(mount, { onSelect: (st, arrival) => {
+        window.__trainApi = T.mountTrain(mount, { onSelect: (st) => {
           V.state.station = st.id;
           V.fillDestPanel(st);
-          bindActions(document.getElementById('destPanel'));
+          bindActions(document.getElementById('opsPanel'));
         } });
       }
     });
@@ -92,7 +92,14 @@ function bindActions(root) {
           toast(now ? 'Saved to My Trips.' : 'Removed from saved.');
           return;
         }
-        case 'sel-station': V.state.station = id; render(); return;
+        case 'sel-station': {
+          toast('Travelling to ' + (stations.find(s => s.id === id)?.name ?? '') + '…');
+          V.state.station = id;
+          const idx = stations.findIndex(s => s.id === id);
+          if (window.__trainApi?.moveTo) window.__trainApi.moveTo(idx);
+          else render();
+          return;
+        }
         case 'plan-station': { V.state.station = id; location.hash = 'journey'; setTimeout(() => { V.state.wiz = null; V.rerenderWizard(); }, 80); closeModal(); return; }
         case 'stamp': { const n = addStamp(id); toast(`Passport stamp ${n}/7 — ${st.name}.`); render(); return; }
         case 'stamp-demo': { const s = stations[Math.floor(Math.random() * 7)]; const n = addStamp(s.id); toast(`Passport stamp ${n}/7 — ${s.name}.`); render(); return; }
@@ -132,7 +139,7 @@ function bindActions(root) {
         case 'approve': updateDB(db => { const r = db.registrations.find(r => r.id === id); if (r) r.status = 'approved'; }); toast('Application approved — listing is now discoverable.'); render(); return;
         case 'reject': updateDB(db => { const r = db.registrations.find(r => r.id === id); if (r) r.status = 'rejected'; }); toast('Application rejected.'); render(); return;
         case 'approve-op': updateDB(db => { }); toast('Operator approved (demo).'); render(); return;
-        case 'exit-portal': document.body.classList.remove('portal-mode'); location.hash = 'home'; return;
+        case 'exit-portal': document.body.classList.remove('portal-mode'); if (location.hash === '#home') render(); else location.hash = 'home'; return;
         case 'logout': logout(); exitPortal(); accountBtn(); toast('Logged out.'); return;
       }
     });
@@ -205,6 +212,7 @@ function portal(role) {
   const session = getSession();
   if (!session || session.role !== role) { V.state.authPane = 'login'; authModal(); return; }
   document.body.classList.add('portal-mode');
+  if (location.hash !== '#home') history.replaceState(null, '', '#home');
   document.querySelectorAll('#nav a').forEach(a => a.classList.remove('on'));
   V.viewPortal(app, role);
   bindActions(app);
@@ -260,6 +268,17 @@ function account() {
 
 /* ---------- boot ---------- */
 try { if (localStorage.getItem('jj2-theme') === 'night') { document.body.classList.add('night'); const b = document.getElementById('themeBtn'); if (b) b.textContent = '☀'; } } catch {}
+
+window.__opsByStation = {};
+window.__exploreStation = function(id) {
+  const idx = stations.findIndex(x => x.id === id);
+  V.state.station = id;
+  if (window.__trainApi?.moveTo) window.__trainApi.moveTo(idx);
+  const st = stations[idx];
+  V.fillDestPanel(st);
+  bindActions(document.getElementById('opsPanel'));
+};
+operators.forEach(o => { (window.__opsByStation[o.station_id] = window.__opsByStation[o.station_id] ?? []).push(o); });
 
 const App = {
   toggleTheme, toggleLang, account, doLogin, doRegister, chatGo: V.chatGo,

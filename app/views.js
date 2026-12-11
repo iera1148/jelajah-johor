@@ -1,8 +1,8 @@
 /** Jelajah Johor v2 — view renderers (Concept A Editorial). */
 
-import { stations, operators, bookings, reviews, gov_metrics, monthly_spend, users } from './data.js';
-import { railEtas, fmtDuration, nextDepartures, planTrip, CATEGORIES } from './engine.js';
-import { getSession, login, logout, isSaved, toggleSaved, savedCount, addStamp, stampCount, getFeed, pushFeed, addRegistration, getRegistrations, updateDB, getDB } from './store.js';
+import { stations, operators, bookings, reviews, gov_metrics, monthly_spend, users } from './data.js?v=38';
+import { railEtas, fmtDuration, nextDepartures, planTrip, CATEGORIES } from './engine.js?v=38';
+import { getSession, login, logout, isSaved, toggleSaved, savedCount, addStamp, stampCount, getFeed, pushFeed, addRegistration, getRegistrations, updateDB, getDB } from './store.js?v=38';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -120,8 +120,8 @@ export function viewHome(app) {
   app.innerHTML = `
   <section class="hero" style="position:relative;min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:0">
     <div style="position:absolute;inset:0;background:url('hero.jpg') center 68%/cover no-repeat"></div>
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,30,.2) 0%,rgba(10,18,30,.74) 80%)"></div>
-    <div class="container" style="position:relative;z-index:2;padding-bottom:64px;padding-top:120px">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,30,.78) 0%,rgba(10,18,30,.55) 38%,rgba(10,18,30,.18) 70%,rgba(10,18,30,.06) 100%)"></div>
+    <div class="container" style="position:relative;z-index:2;padding-bottom:64px;padding-top:120px;display:flex;flex-direction:column;align-items:flex-start;width:100%">
       <div class="kicker" style="color:var(--gold)">Johor Innovation Challenge · Problem Statement 4</div>
       <h1 style="font-family:var(--font-display);font-weight:400;font-size:clamp(42px,5.6vw,72px);line-height:1.05;letter-spacing:-.5px;max-width:640px">Every stop has a story.</h1>
       <p style="font-size:17px;color:#dfe5ec;max-width:480px;margin:20px 0 30px;line-height:1.6">Discover Johor beyond the city. Local experiences, hidden destinations and small operators along the ETS line — planned around the time you actually have.</p>
@@ -230,10 +230,13 @@ export function viewExplore(app) {
       <div style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:28px 28px 12px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;padding:0 6px">
           <div><b style="font-size:15px">Interactive ETS Explorer</b>
-          <div style="font-size:12.5px;color:var(--mut)">Drag the train, click a station or press play — the destination panel updates on arrival.</div></div>
-          <span class="mchip">SIMULATION</span>
+          <div style="font-size:12.5px;color:var(--mut)">Click a station on the line — the train travels there and the destination panel updates.</div></div>
+          <span class="mchip">INTERACTIVE SIMULATION</span>
         </div>
         <div id="trainMount"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 6px 14px">
+          ${stations.map(s => `<button class="btn btn-ghost btn-sm ${s.id === state.station ? 'btn-dark' : ''}" style="${s.id === state.station ? 'background:var(--navy);color:#fff;border-color:var(--navy)' : ''}" onclick="window.__exploreStation && window.__exploreStation('${s.id}')" data-id="${s.id}" data-id="${s.id}">${s.name}</button>`).join('')}
+        </div>
       </div>
       <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:20px" class="explore-grid">
         <div class="card" style="padding:26px" id="destPanel"></div>
@@ -569,12 +572,14 @@ export function pushFeedItem() {
   pushFeed({ ...t, at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
 }
 
-export function renderFeed(el) {
+export function renderFeed(el, limit = 5) {
   if (!el) return;
   if (!getFeed().length) { for (let i = 0; i < 4; i++) pushFeedItem(); }
-  const feed = getFeed();
-  el.innerHTML = feed.map(f => `<div class="feed-item"><div class="fi">${f.icon}</div>
+  const feed = getFeed().slice(0, limit); // visible rolling window; history preserved in store
+  el.innerHTML = feed.map((f, i) => `<div class="feed-item" style="animation:${i === 0 && el.dataset.hadItems ? 'feedIn .45s ease both' : 'none'}">
+    <div class="fi">${f.icon}</div>
     <div class="ft">${f.text}<div class="fm">${esc(f.meta ?? '')} · ${esc(f.at)}</div></div></div>`).join('');
+  el.dataset.hadItems = '1';
 }
 
 export function fillDestPanel(st) {
@@ -605,5 +610,4 @@ export function fillDestPanel(st) {
 }
 
 export { destCard, guideModal, detailModal, bookModal, chatGo, renderWizard };
-export { mountTrain } from './train.js';
 export function rerenderWizard() { renderWizard(); if (onWizardRender) onWizardRender(document.getElementById('wizRoot')); }

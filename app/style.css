@@ -225,29 +225,26 @@ section.tight{padding:36px 0}
 
 /* ============ TRAIN EXPLORER ============ */
 .train-stage{position:relative; user-select:none; touch-action:pan-y}
-.train-controls{
-  display:flex; align-items:center; gap:10px; padding:14px 8px 6px; flex-wrap:wrap;
-}
-.tbtn{
-  background:#fff; border:1.5px solid var(--line2); border-radius:8px; padding:8px 14px;
-  font-size:12.5px; font-weight:700; color:var(--navy); transition:.15s; white-space:nowrap;
-}
-.tbtn:hover{border-color:var(--navy)}
-.tbtn.tplay{background:var(--navy); color:#fff; border-color:var(--navy)}
-.tbtn.tplay:hover{background:var(--navy-deep)}
-.tread{font-size:12px; font-weight:700; color:var(--mut); margin-left:auto; font-family:'Inter',sans-serif; white-space:nowrap}
-#tSlider{flex:1; min-width:140px; accent-color:var(--red); height:4px}
 .train-note{font-size:11px; color:var(--mut2); padding:2px 8px 10px}
 .tstat text{pointer-events:none}
-@media(max-width:640px){
-  .tread{margin-left:0; width:100%}
-  #tSlider{min-width:100%}
-  .train-controls{gap:8px}
-}
-@media(prefers-reduced-motion: reduce){
-  /* keep the control usable; the tick loop already slows to a crawl under reduced motion */
-}
+#theTrain{transition:none} /* movement is JS-eased, not CSS-transitioned, so clicks queue correctly */
+.train-stage{touch-action:pan-y}
 
 /* hard clamp page width: any accidental overflow is clipped, never scrolls the page */
-html, body { max-width: 100%; overflow-x: clip; }
+html, body { max-width: 100%; overflow-x: hidden; }
 .train-stage { overflow: hidden; }
+
+
+/* ============ HERO: left-aligned editorial composition (v2.1) ============ */
+.hero-copy{align-items:flex-start; text-align:left}
+.hero-copy h1, .hero-copy p{margin-left:0}
+.hero-copy .actions{justify-content:flex-start}
+.hero-copy .kicker{margin-left:0}
+
+/* Live on the Line: compact rolling window */
+.feed-card{max-height:340px; overflow:hidden}
+.feed-item{animation:feedIn .45s ease both}
+@keyframes feedIn{from{opacity:0; transform:translateY(-10px)}to{opacity:1; transform:none}}
+@media(prefers-reduced-motion: reduce){
+  .feed-item{animation:none}
+}

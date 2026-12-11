@@ -1,5 +1,5 @@
 /** Jelajah Johor v2 — engine: itinerary planning + departures (ported logic). */
-import { operators, stations, ets_services } from './data.js';
+import { operators, stations, ets_services } from './data.js?v=36';
 
 export const CATEGORIES = ['Food', 'Nature', 'Culture', 'Family'];
 

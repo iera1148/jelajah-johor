@@ -17,7 +17,7 @@ export function getDB() {
 export function updateDB(mut) { const db = getDB(); mut(db); save(db); return db; }
 
 /* ---- session ---- */
-import { users as USERS } from './data.js';
+import { users as USERS } from './data.js?v=36';
 
 export function getSession() { return load()?.session ?? null; }
 export function login(email, password) {

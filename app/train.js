@@ -1,207 +1,154 @@
-/** Interactive ETS train explorer — SVG track, animated train, full controls.
- *  Train pauses at each station; arrival updates the destination panel.
- *  Simulation only — not live train tracking (labelled in the UI). */
+/** Original-style interactive railway: click a station and the train travels
+ *  smoothly along the track to it (adapted from the original application's
+ *  railmap interaction). A gentle idle shuttle runs when the visitor is not
+ *  engaged. Simulation only — not live train tracking. */
 
-import { stations } from './data.js';
-import { fmtDuration, nextDepartures, railEtas } from './engine.js';
-import { pushFeed } from './store.js';
+import { stations } from './data.js?v=38';
+import { pushFeed } from './store.js?v=38';
 
 const H = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-let api = null; // bound per render
-
+let activeApi = null;
 export function mountTrain(root, { onSelect }) {
-  const W = 1000, Ht = 190, PAD = 60;
-  const n = stations.length;
+  if (activeApi?.destroy) activeApi.destroy();
+  const W = 1000, PAD = 60, n = stations.length;
   const xs = stations.map((_, i) => PAD + (i * (W - PAD * 2)) / (n - 1));
   const y = 92;
-
-  root.innerHTML = `
-  <div class="train-explorer">
-    <div class="train-stage" id="trainStage">
-      <svg viewBox="0 0 ${W} ${Ht}" preserveAspectRatio="none" style="width:100%;height:auto;display:block">
-        <defs>
-          <linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#142B46"/><stop offset="1" stop-color="#27436a"/>
-          </linearGradient>
-        </defs>
-        <!-- ground line -->
-        <line x1="0" y1="${y + 26}" x2="${W}" y2="${y + 26}" stroke="#e8e8e6" stroke-width="2"/>
-        <!-- track: sleepers + rails -->
-        <rect x="${PAD - 40}" y="${y - 1.5}" width="${W - PAD * 2 + 80}" height="3" fill="#c9cdd3" rx="1.5"/>
-        ${Array.from({ length: 48 }, (_, i) => {
-          const x = PAD - 36 + (i * (W - PAD * 2 + 72)) / 47;
-          return `<rect x="${x}" y="${y - 7}" width="4" height="14" rx="1" fill="#dfe2e6"/>`;
-        }).join('')}
-        <rect x="${PAD - 40}" y="${y - 3}" width="${W - PAD * 2 + 80}" height="2" fill="#8B2332" rx="1" opacity=".55"/>
-        <!-- travelled overlay (drawn dynamically) -->
-        <line id="travelled" x1="${xs[0]}" y1="${y - 3}" x2="${xs[0]}" y2="${y - 3}" stroke="#142B46" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- stations -->
-        ${stations.map((s, i) => `
-          <g class="tstat" data-i="${i}" style="cursor:pointer">
-            <circle cx="${xs[i]}" cy="${y}" r="9" fill="#fff" stroke="#142B46" stroke-width="3"/>
-            <circle cx="${xs[i]}" cy="${y}" r="3.5" fill="#142B46"/>
-            <text x="${xs[i]}" y="${y + 30}" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1d21" font-family="Inter,sans-serif">${H(s.name)}</text>
-            <text x="${xs[i]}" y="${y + 46}" text-anchor="middle" font-size="10" fill="#8a919c" font-family="Inter,sans-serif">${H(s.district)}</text>
-          </g>`).join('')}
-        <!-- train -->
-        <g id="theTrain" style="cursor:grab">
-          <rect x="-34" y="${y - 20}" width="68" height="24" rx="11" fill="url(#tgrad)"/>
-          <rect x="-24" y="${y - 15}" width="14" height="8" rx="2" fill="#dfe6ee"/>
-          <rect x="-6" y="${y - 15}" width="14" height="8" rx="2" fill="#dfe6ee"/>
-          <rect x="12" y="${y - 15}" width="14" height="8" rx="2" fill="#dfe6ee"/>
-          <circle cx="-16" cy="${y + 5}" r="3.4" fill="#0d1117"/>
-          <circle cx="16" cy="${y + 5}" r="3.4" fill="#0d1117"/>
-          <path d="M34 ${y - 8} l6 6 -6 6" fill="none" stroke="#e8c88a" stroke-width="2"/>
-        </g>
-        <!-- transparent drag hit area over the track -->
-        <rect id="trackHit" x="0" y="${y - 34}" width="${W}" height="68" fill="transparent" style="cursor:grab"/>
-      </svg>
-    </div>
-    <div class="train-controls">
-      <button class="tbtn" id="tPrev" title="Previous station">◀ Prev</button>
-      <button class="tbtn tplay" id="tPlay" title="Play journey">▶ Auto journey</button>
-      <button class="tbtn" id="tNext" title="Next station">Next ▶</button>
-      <button class="tbtn" id="tRestart" title="Restart">↺</button>
-      <input type="range" id="tSlider" min="0" max="1000" value="0" aria-label="Journey progress"/>
-      <span class="tread" id="tRead">JB Sentral</span>
-    </div>
-    <div class="train-note">Interactive simulation along the demonstration route — not live train tracking.</div>
-  </div>`;
-
-  const train = root.querySelector('#theTrain');
-  const travelled = root.querySelector('#travelled');
-  const slider = root.querySelector('#tSlider');
-  const read = root.querySelector('#tRead');
-  const stage = root.querySelector('#trainStage');
-  const hit = root.querySelector('#trackHit');
-  const dots = [...root.querySelectorAll('.tstat')];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const posFor = (t) => PAD + (t / 1000) * (W - PAD * 2);
-  let pos = 0;            // 0..1000 along track
-  let departed = false;   // true once the train leaves a station zone (prevents re-dwell)
-  let playing = false;
-  let dir = 1;
-  let raf = null;
-  let dwellUntil = 0;
+  root.innerHTML = `
+  <div class="train-stage">
+    <svg viewBox="0 0 ${W} ${y + 70}" preserveAspectRatio="none" style="width:100%;height:auto;display:block">
+      <defs>
+        <linearGradient id="tgrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#142B46"/><stop offset="1" stop-color="#27436a"/>
+        </linearGradient>
+      </defs>
+      <line x1="0" y1="${y + 26}" x2="${W}" y2="${y + 26}" stroke="#e8e8e6" stroke-width="2"/>
+      <rect x="${PAD - 40}" y="${y - 1.5}" width="${W - PAD * 2 + 80}" height="3" fill="#c9cdd3" rx="1.5"/>
+      ${Array.from({ length: 48 }, (_, i) => {
+        const x = PAD - 36 + (i * (W - PAD * 2 + 72)) / 47;
+        return `<rect x="${x}" y="${y - 7}" width="4" height="14" rx="1" fill="#dfe2e6"/>`;
+      }).join('')}
+      <rect x="${PAD - 40}" y="${y - 3}" width="${W - PAD * 2 + 80}" height="2" fill="#8B2332" rx="1" opacity=".55"/>
+      ${stations.map((s, i) => `
+        <g class="tstat" data-i="${i}" data-id="${s.id}" style="cursor:pointer">
+          <circle cx="${xs[i]}" cy="${y}" r="9" fill="#fff" stroke="#142B46" stroke-width="3"/>
+          <circle cx="${xs[i]}" cy="${y}" r="3.5" fill="#142B46"/>
+          <text x="${xs[i]}" y="${y + 30}" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1d21" font-family="Inter,sans-serif">${H(s.name)}</text>
+          <text x="${xs[i]}" y="${y + 46}" text-anchor="middle" font-size="10" fill="#8a919c" font-family="Inter,sans-serif">${H(s.district)}</text>
+        </g>`).join('')}
+      <g id="theTrain" style="transition:none">
+        <rect x="-34" y="${y - 20}" width="68" height="24" rx="11" fill="url(#tgrad)"/>
+        <rect x="-24" y="${y - 15}" width="14" height="8" rx="2" fill="#dfe6ee"/>
+        <rect x="-6" y="${y - 15}" width="14" height="8" rx="2" fill="#dfe6ee"/>
+        <rect x="12" y="${y - 15}" width="14" height="8" rx="2" fill="#dfe6ee"/>
+        <circle cx="-16" cy="${y + 5}" r="3.4" fill="#0d1117"/>
+        <circle cx="16" cy="${y + 5}" r="3.4" fill="#0d1117"/>
+        <path d="M34 ${y - 8} l6 6 -6 6" fill="none" stroke="#e8c88a" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+  <div class="train-note">Interactive railway experience — click a station and the train travels there. Simulation, not live tracking.</div>`;
 
-  function stationAt(t) { return stations.findIndex((_, i) => Math.abs(xs[i] - posFor(t)) < 1); }
+  const train = root.querySelector('#theTrain');
+  const dots = [...root.querySelectorAll('.tstat')];
+  const xOf = (i) => xs[i];
+  const toPct = (x) => (x / W) * 100;
 
-  function paint() {
-    const x = posFor(pos);
-    train.setAttribute('transform', `translate(${x},0)`);
-    const near = stations.reduce((best, s, i) => Math.abs(xs[i] - x) < Math.abs(xs[best] - x) ? i : best, 0);
+  let cur = 0;             // current index the train is at or travelling toward
+  let travelling = null;   // { from, to, start, dur }
+  let idle = null;
+
+  function place(idx) {
+    train.setAttribute('transform', `translate(${xOf(idx)},0)`);
     dots.forEach((d, i) => {
-      d.querySelector('circle').setAttribute('stroke', i === near ? '#8B2332' : '#142B46');
-      d.querySelector('circle').setAttribute('r', i === near ? '11' : '9');
+      d.querySelector('circle').setAttribute('stroke', i === idx ? '#8B2332' : '#142B46');
+      d.querySelector('circle').setAttribute('r', i === idx ? '11' : '9');
     });
-    const frac = x / W;
-    slider.value = Math.round(pos);
-    read.textContent = `Near ${stations[near].name} · ${(pos / 10).toFixed(0)}% of line`;
-    const arrive = stationAt(x);
-    if (arrive >= 0) {
-      onSelect(stations[arrive], true);
+    document.querySelectorAll('button[data-act="sel-station"]').forEach(b => {
+      const sid = stations[idx]?.id;
+      if (b.dataset.id === sid) b.style.cssText = 'background:var(--navy);color:#fff;border-color:var(--navy)';
+      else b.style.cssText = '';
+    });
+  }
+
+  // smooth travel to a station (original behaviour: click → train eases along the line)
+  let rafId = null;
+  function travelTo(idx) {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    const from = xOf(cur), to = xOf(idx);
+    cur = idx;
+    place(idx);
+    if (from === to) return;
+    const dur = reduceMotion ? 200 : Math.min(2600, 500 + Math.abs(to - from) * 2.2);
+    const start = performance.now();
+    const arrow = train.querySelector('path');
+    if (to < from) arrow.setAttribute('transform', `translate(${to * 2},0) scale(-1,1)`);
+    else arrow.removeAttribute('transform');
+    function step(now) {
+      const p = Math.min(1, (now - start) / dur);
+      const ease = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      train.setAttribute('transform', `translate(${from + (to - from) * ease},0)`);
+      if (p < 1) rafId = requestAnimationFrame(step);
+      else rafId = null;
     }
-    return near;
+    rafId = requestAnimationFrame(step);
   }
 
-  function setPos(t, silentArrival) {
-    pos = Math.max(0, Math.min(1000, t));
-    departed = false;
-    const x = posFor(pos);
-    train.setAttribute('transform', `translate(${x},0)`);
-    const near = paint();
-    // travelled overlay from start
-    const start = xs[0];
-    travelled.setAttribute('x2', x);
-    if (stationAt(x) >= 0 && !silentArrival) { /* handled by dwell */ }
-    return near;
-  }
-
-  // auto journey: travel to the next station in `dir`, dwell on arrival, continue
-  let targetPos = 0;      // 0..1000 target we're travelling toward
-  function nearestIdxAt(t) {
-    const x = posFor(t);
-    return stations.reduce((b, _s, i) => Math.abs(xs[i] - x) < Math.abs(xs[b] - x) ? i : b, 0);
-  }
-  function pickNextTarget() {
-    const idx = nearestIdxAt(pos);
-    const x = posFor(pos);
-    const exactly = Math.abs(xs[idx] - x) < 1.5;
-    let next = exactly ? idx + dir : (x < xs[idx] ? idx : idx + dir);
-    if (next < 0) { next = 1; dir = 1; }
-    if (next > n - 1) { next = n - 2; dir = -1; }
-    targetPos = 1000 * (xs[next] - PAD) / (W - PAD * 2);
-  }
-  function tick() {
-    if (!playing) return;
-    const now = performance.now();
-    if (now < dwellUntil) { raf = requestAnimationFrame(tick); return; }
-    const idx = nearestIdxAt(pos);
-    const x = posFor(pos);
-    const atStation = Math.abs(xs[idx] - x) < 1.5;
-    if (atStation && !departed) {
-      onSelect(stations[idx], true);
-      pushFeed({ icon: '🚄', text: `<b>Explorer train</b> arrived at ${H(stations[idx].name)}`, meta: 'interactive simulation', at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
-      departed = true;
-      dwellUntil = now + (reduceMotion ? 250 : 1600);
-      pickNextTarget();
-      raf = requestAnimationFrame(tick);
-      return;
+  function arrive(idx) {
+    // update destination + operators panels directly (self-contained)
+    const st = stations[idx];
+    const dp = document.getElementById('destPanel');
+    const op = document.getElementById('opsPanel');
+    if (dp) {
+      const here = (window.__opsByStation?.[st.id]) ?? [];
+      dp.innerHTML = `
+        <div class="kicker">Destination overview</div>
+        <h2 style="font-family:var(--font-display);font-weight:400;font-size:34px;color:var(--navy);margin:4px 0 2px">${H(st.name)}</h2>
+        <div style="font-size:13px;color:var(--mut)">${H(st.district)} · ${H(st.note)}</div>
+        <p style="font-size:14.5px;color:var(--ink2);line-height:1.7;margin-top:14px">${H(st.gems)}</p>`;
     }
-    if (Math.abs(xs[idx] - x) > 8) departed = false; // left the station zone
-    if (!targetPos || nearestIdxAt(targetPos) === nearestIdxAt(pos)) pickNextTarget();
-    const dx = posFor(targetPos) - x;
-    const speed = reduceMotion ? 14 : 4.2;
-    if (Math.abs(dx) <= speed) {
-      setPos(targetPos);
-    } else {
-      setPos(1000 * (x + Math.sign(dx) * speed - PAD) / (W - PAD * 2));
+    if (op) {
+      op.innerHTML = `<div class="kicker">Nearby operators</div>` + (here.length ? here.map(o => `
+        <div style="padding:12px 0;border-bottom:1px solid var(--line)"><b style="font-size:14px">${H(o.name)}</b>
+        <div style="font-size:12.5px;color:var(--mut);margin-top:2px">${H(o.category)} · ${H(o.price_display)} · ${o.rating ? '★ ' + o.rating : 'no reviews yet'}</div></div>`).join('') : '<p style="font-size:13px;color:var(--mut)">No verified operators here yet.</p>');
     }
-    raf = requestAnimationFrame(tick);
+    if (dp) dp.dataset.station = st.id;
+    onSelect(st, true);
+    if (idx !== 0 || true) pushFeed({ icon: '🚄', text: `<b>Explorer train</b> arrived at ${H(stations[idx].name)}`, meta: 'interactive railway · simulation', at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
   }
-  function play() { playing = true; root.querySelector('#tPlay').textContent = '⏸ Pause'; pickNextTarget(); if (!raf) raf = requestAnimationFrame(tick); }
-  function pause() { playing = false; root.querySelector('#tPlay').textContent = '▶ Auto journey'; cancelAnimationFrame(raf); raf = null; }
 
-  // controls
-  root.querySelector('#tPlay').addEventListener('click', () => playing ? pause() : play());
-  root.querySelector('#tRestart').addEventListener('click', () => { pause(); dir = 1; setPos(0); onSelect(stations[0], true); });
-  root.querySelector('#tPrev').addEventListener('click', () => {
-    pause();
-    const x = posFor(pos);
-    const prev = stations.reduce((b, s, i) => xs[i] < x - 2 ? i : b, 0);
-    setPos(1000 * (xs[prev] - PAD) / (W - PAD * 2)); onSelect(stations[prev], false);
+  // station clicks (SVG groups)
+  dots.forEach((d, i) => d.addEventListener('click', () => { stopIdle(); travelTo(i); arrive(i); }));
+  // station chips row (owned by this component — bound here so timing never matters)
+  document.querySelectorAll('button[data-act="sel-station"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = stations.findIndex(x => x.id === btn.dataset.id);
+      if (idx >= 0) { stopIdle(); travelTo(idx); arrive(idx); }
+      document.querySelectorAll('button[data-act="sel-station"]').forEach(b =>
+        b.style.cssText = b === btn ? 'background:var(--navy);color:#fff;border-color:var(--navy)' : '');
+    });
   });
-  root.querySelector('#tNext').addEventListener('click', () => {
-    pause();
-    const x = posFor(pos);
-    const next = stations.reduce((b, s, i) => xs[i] > x + 2 && b === 0 ? i : (xs[i] > x + 2 && xs[i] < xs[b] ? i : b), n - 1);
-    setPos(1000 * (xs[next] - PAD) / (W - PAD * 2)); onSelect(stations[next], false);
-  });
-  slider.addEventListener('input', () => { pause(); setPos(Number(slider.value)); });
-  slider.addEventListener('change', () => { const near = paint(); onSelect(stations[near], false); });
+  // external API: move train to a station index (used by the station chips)
+  function moveTo(idx) { stopIdle(); travelTo(idx); arrive(idx); }
 
-  // drag on the hit area (pointer events — mouse + touch)
-  let dragging = false;
-  const toTrack = (clientX) => {
-    const r = stage.getBoundingClientRect();
-    const relX = ((clientX - r.left) / r.width) * W;
-    return Math.max(0, Math.min(1000, ((relX - PAD) / (W - PAD * 2)) * 1000));
-  };
-  hit.addEventListener('pointerdown', e => {
-    dragging = true; pause(); hit.setPointerCapture(e.pointerId);
-    setPos(toTrack(e.clientX));
-  });
-  hit.addEventListener('pointermove', e => { if (dragging) setPos(toTrack(e.clientX)); });
-  hit.addEventListener('pointerup', e => { dragging = false; const near = paint(); onSelect(stations[near], false); });
-  // clicking a station moves the train there
-  dots.forEach((d, i) => d.addEventListener('click', () => { pause(); setPos(1000 * (xs[i] - PAD) / (W - PAD * 2)); onSelect(stations[i], false); }));
+  // idle shuttle: train drifts between the first and last stations when visitor not engaged
+  let idleHigh = false;
+  function startIdle() {
+    if (reduceMotion || idle) return;
+    idle = setInterval(() => {
+      idleHigh = !idleHigh;
+      travelTo(idleHigh ? n - 1 : 0);
+    }, 4200);
+  }
+  function stopIdle() { if (idle) { clearInterval(idle); idle = null; } }
 
-  // initial
-  setPos(0);
+  place(0);
   onSelect(stations[0], false);
-  if (!reduceMotion) setTimeout(play, 800);
+  startIdle();
 
-  return { destroy() { pause(); } };
+  const api = { destroy() { stopIdle(); }, moveTo };
+  activeApi = api;
+  return api;
 }
