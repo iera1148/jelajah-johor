@@ -24,18 +24,18 @@ export function renderSaved(): void {
   if (!p) return;
   const cols = JDB.getCollections(session.email);
   if (!cols.length) {
-    p.innerHTML = `<b>🔖 Saved Collections</b><div style="color:var(--muted); margin-top:6px">Collections you make for each trip or location. Tap 🤍 on any listing to save it.</div>
+    p.innerHTML = `<b> Saved Collections</b><div style="color:var(--muted); margin-top:6px">Collections you make for each trip or location. Tap on any listing to save it.</div>
       <div class="newcol"><input type="text" id="newColName" placeholder="e.g. Kluang day trip">
       <button class="btn-line ok" onclick="JB.createCollection()">＋ New collection</button></div>`;
     return;
   }
-  p.innerHTML = `<b>🔖 Saved Collections</b> — collections you made for each trip or location
+  p.innerHTML = `<b> Saved Collections</b> — collections you made for each trip or location
     <div>${cols.map(c => {
       const ops = c.operator_ids.map(id => JDB.getOperator(id)).filter(Boolean);
       return `<div class="colcard">
         <div class="colhead"><b>${c.name}</b><span style="color:var(--muted); font-size:11.5px">${ops.length} place${ops.length !== 1 ? 's' : ''}</span></div>
         <div class="colops">${ops.map(o => `<span class="sp-item">${o!.name}<span class="sp-x" onclick="JB.unsaveOp('${c.id}','${o!.id}')">✕</span></span>`).join('') || '<span style="font-size:12px;color:var(--muted)">Empty — save places to fill it</span>'}</div>
-        ${ops.length >= 2 ? `<button class="btn-line ok" style="margin-top:8px" onclick="JB.openPlanWizard('${c.id}')">🧭 Turn into itinerary</button>` : ''}
+        ${ops.length >= 2 ? `<button class="btn-line ok" style="margin-top:8px" onclick="JB.openPlanWizard('${c.id}')"> Turn into itinerary</button>` : ''}
       </div>`;
     }).join('')}</div>
     <div class="newcol"><input type="text" id="newColName" placeholder="New collection name">
@@ -49,7 +49,7 @@ export function createCollection(): void {
   const name = input?.value.trim();
   if (!name) { toast('Give the collection a name first.'); return; }
   JDB.createCollection(session.email, name);
-  toast(`🔖 Collection "${name}" created.`);
+  toast(` Collection "${name}" created.`);
   renderSaved();
 }
 
@@ -91,7 +91,7 @@ export function openPlanWizard(colId: string): void {
       <div><div style="font-size:12px; font-weight:800; letter-spacing:1px; color:var(--muted); margin-bottom:8px">3 · IN THE MOOD FOR</div>
         <div class="pw-chiprow">${['Crafts', 'Local food', 'Farms and nature', 'Heritage', 'Learning'].map(i => `<span class="pw-chip" onclick="JB.pwToggleInterest('${i}',this)">${i}</span>`).join('')}</div></div>
     </div>
-    <button class="btn-primary" style="margin-top:18px" onclick="JB.pwBuild()">🧭 Plan my 3 hours</button>
+    <button class="btn-primary" style="margin-top:18px" onclick="JB.pwBuild()"> Plan my 3 hours</button>
   </div>`;
   document.body.appendChild(modal);
   modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
@@ -105,7 +105,7 @@ export function pwPick(field: 'station' | 'hours', val: string, label: string, e
   el.classList.add('on');
   if (field === 'hours') {
     const btn = document.querySelector<HTMLElement>('#pwOvl .btn-primary');
-    if (btn) btn.textContent = `🧭 Plan my ${val === 'Full day' ? 'full day' : val}`;
+    if (btn) btn.textContent = ` Plan my ${val === 'Full day' ? 'full day' : val}`;
   }
 }
 
@@ -137,9 +137,9 @@ export function pwBuild(): void {
         <span style="font-weight:800">RM ${s.rm}</span></div>`).join('')}
       <div class="pw-total"><span>Activities total</span><span>RM ${PW.total}</span></div>
     </div>
-    <div class="pw-badge">💡 Running late? WhatsApp each operator and move your start time — Jelajah reconfirms with the rest.</div>
-    <button class="btn-primary" style="margin-top:14px" onclick="JB.pwBook()">✅ Book all ${stops.length}</button>
-    <button class="btn-line" style="margin-top:8px; width:100%" onclick="JB.pwShare()">📤 Share plan with family</button>`;
+    <div class="pw-badge"> Running late? WhatsApp each operator and move your start time — Jelajah reconfirms with the rest.</div>
+    <button class="btn-primary" style="margin-top:14px" onclick="JB.pwBook()"> Book all ${stops.length}</button>
+    <button class="btn-line" style="margin-top:8px; width:100%" onclick="JB.pwShare()"> Share plan with family</button>`;
 }
 
 export function pwBook(): void {
@@ -168,7 +168,7 @@ export function pwBook(): void {
     </div>
     <div class="pw-badge">Plan ID <b>${plan.id}</b> saved to your account.</div>
     <button class="btn-primary" style="margin-top:14px" onclick="document.getElementById('pwOvl').remove(); JB.toggleSaved()">Done</button>`;
-  toast(`✅ All ${PW.stops.length} booked — RM ${PW.total} routed to local operators!`);
+  toast(` All ${PW.stops.length} booked — RM ${PW.total} routed to local operators!`);
 }
 
 export function pwShare(): void {
@@ -196,7 +196,7 @@ export function nlGo(): void {
   const total = stops.reduce((s, x) => s + x.rm, 0);
   const itin = document.getElementById('itin');
   if (!itin) return;
-  document.getElementById('itTitle')!.textContent = `✦ Your ${q.hoursLabel} ${q.station.name} journey`;
+  document.getElementById('itTitle')!.textContent = ` Your ${q.hoursLabel} ${q.station.name} journey`;
   document.getElementById('itChips')!.innerHTML =
     `<span class="mchip b">${chosen.length} verified operators</span>
      <span class="mchip g">${q.interests.join(' · ')}</span>
@@ -264,9 +264,9 @@ export function openOpDetail(opId: string): void {
   modal.innerHTML = `<div class="opdetail">
     <button class="authx" onclick="document.getElementById('opDetailOvl').remove()">✕</button>
     <div class="odhead">
-      <div class="odthumb" style="color:${o.color}">🍽️</div>
+      <div class="odthumb" style="color:${o.color}"></div>
       <div><h3>${o.name}</h3>
-      <div class="odloc">📍 ${o.location || o.district}${o.distance_km != null ? ` · ${o.distance_km} km from station` : ''}</div></div>
+      <div class="odloc"> ${o.location || o.district}${o.distance_km != null ? ` · ${o.distance_km} km from station` : ''}</div></div>
     </div>
     <div class="odstats">
       <div class="odstat"><b style="color:var(--gold)">${o.rating ?? '—'}</b><span>RATING</span></div>
@@ -283,7 +283,7 @@ export function openOpDetail(opId: string): void {
         <div class="rvwho">${visitors.find(v => v.id === r.visitor_id)?.name ?? 'Visitor'} · ${r.date}</div></div>`).join('')
       : '<div style="font-size:12.5px; color:var(--muted); padding:6px 0">No reviews yet — be the first after your visit.</div>'}
     </div>
-    <button class="btn-primary" style="margin-top:16px" onclick="document.getElementById('opDetailOvl').remove(); JB.bookOp('${opId}')">💬 Book via WhatsApp</button>
+    <button class="btn-primary" style="margin-top:16px" onclick="document.getElementById('opDetailOvl').remove(); JB.bookOp('${opId}')"> Book via WhatsApp</button>
   </div>`;
   document.body.appendChild(modal);
   modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
@@ -314,7 +314,7 @@ export function renderPassport(): void {
   if (msg) {
     const got = pass.stamps.length;
     if (got >= total) msg.innerHTML = '🏆 <b style="color:var(--gold)">Jelajah Legend!</b> You have explored the entire line.';
-    else if (got >= 5) msg.innerHTML = '🎉 <b style="color:var(--gold)">Discount unlocked!</b> 10% off at participating rural operators.';
+    else if (got >= 5) msg.innerHTML = ' <b style="color:var(--gold)">Discount unlocked!</b> 10% off at participating rural operators.';
     else msg.textContent = 'Collect a stamp at every station you explore — unlock rural operator discounts at 5 stamps.';
   }
 }
@@ -329,7 +329,7 @@ export function simStamp(): void {
   pass.stamps.push(pick);
   localStorage.setItem(PASS_KEY, JSON.stringify(pass));
   renderPassport();
-  toast(`🛂 Stamp collected: ${st.name}! ${pass.stamps.length}/${stations.length}`);
+  toast(` Stamp collected: ${st.name}! ${pass.stamps.length}/${stations.length}`);
 }
 
 /* ---------- impact simulator ---------- */
@@ -394,7 +394,7 @@ export function renderGov(): void {
         <button class="btn-no" onclick="this.closest('.vrow').remove()">✕</button>
       </div>`).join('');
     queueEl.innerHTML = regRows + seeded ||
-      '<div style="font-size:13px;color:var(--green);padding:8px 0">🎉 Queue cleared — all listings verified.</div>';
+      '<div style="font-size:13px;color:var(--green);padding:8px 0"> Queue cleared — all listings verified.</div>';
   }
   // KPIs
   const kpiEl = document.getElementById('govKpi');
@@ -475,7 +475,7 @@ export function govVerifySsm(ssmId: string): void {
     const op = JDB.getOperator(d.operator_id);
     if (op) JDB.updateOperator(op.id, { ssm_verified: true });
   }
-  toast('✅ SSM verified — business now shows the SSM badge.');
+  toast(' SSM verified — business now shows the SSM badge.');
   renderGov(); renderOperators();
 }
 
@@ -490,7 +490,7 @@ export function govCreateEmail(): void {
   JDB.addUser({ email: em, role, name: 'Test account', password: 'demo123' });
   JDB.addTestEmail(em, `${String(role).toUpperCase()} test account`, session?.email ?? 'gov@johor.gov.my');
   if (input) input.value = '';
-  toast(`📧 Test ${role} account created — can log in now.`);
+  toast(` Test ${role} account created — can log in now.`);
   renderGov();
 }
 
@@ -502,7 +502,7 @@ export function govEditBiz(opId: string): void {
   const np = prompt('Edit price:', o.price_display);
   if (np === null) return;
   JDB.updateOperator(opId, { name: nn, price_display: np });
-  toast('✏️ Business updated.');
+  toast(' Business updated.');
   renderGov(); renderOperators();
 }
 
@@ -518,7 +518,7 @@ export function govDeleteBiz(opId: string): void {
 export function approveReg(regId: string): void {
   const op = JDB.setRegistrationStatus(regId, 'approved', 'District Council (demo)');
   document.querySelectorAll(`[data-regrow="reg:${regId}"]`).forEach(el => el.remove());
-  if (op) toast(`✅ "${op.name}" is now LIVE on the public marketplace!`);
+  if (op) toast(` "${op.name}" is now LIVE on the public marketplace!`);
 }
 
 export function rejectReg(regId: string): void {
@@ -531,7 +531,7 @@ export function approveSeed(opId: string): void {
   const op = JDB.getOperator(opId);
   if (op) {
     JDB.updateOperator(opId, { status: 'live', verified_by: 'District Council (demo)', verified_at: new Date().toISOString().slice(0, 10) });
-    toast(`✅ "${op.name}" is now LIVE on the public marketplace!`);
+    toast(` "${op.name}" is now LIVE on the public marketplace!`);
   }
   document.querySelectorAll(`[data-seedpend="${opId}"]`).forEach(el => el.remove());
 }
@@ -613,7 +613,7 @@ export function bizEditListing(opId: string): void {
   const nd = prompt('Edit description:', o.description);
   if (nd === null) return;
   JDB.updateOperator(opId, { name: nn, price_display: np, description: nd });
-  toast('✏️ Listing updated.');
+  toast(' Listing updated.');
   renderBiz(); renderOperators(); 
 }
 
@@ -636,7 +636,7 @@ export function bizUploadSsm(input: HTMLInputElement): void {
     operator_id: 'OP-002', owner_email: session?.email ?? 'biz@kluang.my',
     ssm_number: ssm, business_name: 'Warung Kak Pah — Lakam', file_name: f.name,
   });
-  toast('📄 SSM document submitted — Tourism Johor will verify it shortly.');
+  toast(' SSM document submitted — Tourism Johor will verify it shortly.');
   renderBiz();
 }
 
@@ -665,7 +665,7 @@ export function feedPush(): void {
     v => `<b>${v.op}</b> confirmed a WhatsApp booking`,
     v => `Visitor from <b>${v.v}</b> generated a ${v.h} itinerary`,
   ];
-  const icons = ['🔔', '⭐', '🛂', '💬', '✦'];
+  const icons = ['', '', '', '', ''];
   const el2 = document.createElement('div');
   el2.className = 'feeditem';
   const mins = Math.floor(Math.random() * 9) + 1;
@@ -694,14 +694,14 @@ export function bootConcierge(): void {
       chat.appendChild(b);
     }, delay);
   };
-  add(`Hi! I'm Jelajah ✦ — I design journeys around the one thing every other travel app ignores: how much time you actually have.`, 400);
+  add(`Hi! I'm Jelajah  — I design journeys around the one thing every other travel app ignores: how much time you actually have.`, 400);
   add(`Tell me about your visit — or type below. Who am I planning for today?`, 1800);
   setTimeout(() => {
     qrow.innerHTML = [
-      ['medical', '🩺 Medical visitor in JB, 5 hours free'],
-      ['leisure', '🌆 Leisure stopover, 5 hours free'],
-      ['nature', '🌿 Nature lover at Kulai, 5 hours free'],
-      ['deep', '🌙 Weekend explorer, 2 days free'],
+      ['medical', ' Medical visitor in JB, 5 hours free'],
+      ['leisure', ' Leisure stopover, 5 hours free'],
+      ['nature', ' Nature lover at Kulai, 5 hours free'],
+      ['deep', ' Weekend explorer, 2 days free'],
     ].map(([k, label]) => `<button class="qbtn" onclick="JB.pickPersona('${k}', this)">${label}</button>`).join('');
   }, 2200);
 }
@@ -710,28 +710,28 @@ interface PersonaItin { title: string; chips: Array<[string, string]>; legs: Arr
 
 const PERSONAS: Record<string, PersonaItin> = {
   medical: {
-    title: '🩺 Your 5-hour Kluang food escape',
+    title: 'Your 5-hour Kluang food escape',
     chips: [['b', 'Fits return ETS + 45 min buffer'], ['g', 'RM routed: 100% rural'], ['p', 'Medical-visitor friendly']],
     legs: [
       { t: '12:30', ttl: 'Pickup near Hospital Sultanah Aminah', d: 'Ride to JB Sentral synced with your return ETS — Jelajah tracks train delays live.', m: ['🚗 25 min · RM 30 shared'] },
-      { t: '13:10', ttl: 'ETS JB Sentral → Kluang', d: 'Booked in-app around your free hours.', m: ['🚆 1h 05m · RM 17'] },
+      { t: '13:10', ttl: 'ETS JB Sentral → Kluang', d: 'Booked in-app around your free hours.', m: [' 1h 05m · RM 17'] },
       { t: '14:20', ttl: 'Kluang Rail Coffee (Original)', d: 'The floor-seating ritual, since 1938.', m: ['☕ 1h · RM 8–15'], v: true },
-      { t: '15:30', ttl: 'Warung Kak Pah — Lakam', d: "The signature dish the big apps never list.", m: ['🍽️ 1h · RM 12–25'], v: true },
-      { t: '16:50', ttl: 'ETS back to JB', d: 'Arrive 17:55 with buffer before evening medication time.', m: ['🚆 1h 05m · RM 17'] },
+      { t: '15:30', ttl: 'Warung Kak Pah — Lakam', d: "The signature dish the big apps never list.", m: [' 1h · RM 12–25'], v: true },
+      { t: '16:50', ttl: 'ETS back to JB', d: 'Arrive 17:55 with buffer before evening medication time.', m: [' 1h 05m · RM 17'] },
     ],
   },
   leisure: {
     title: '🌤️ Your 5-hour Muar heritage & food loop',
     chips: [['b', 'Offline-ready itinerary'], ['g', 'BM / English audio'], ['p', 'Heritage + food']],
     legs: [
-      { t: '09:00', ttl: 'JB Sentral → KTM shuttle to Muar', d: 'Transit planned in-app; route cached offline.', m: ['🚆 1h 40m · RM 9'] },
+      { t: '09:00', ttl: 'JB Sentral → KTM shuttle to Muar', d: 'Transit planned in-app; route cached offline.', m: [' 1h 40m · RM 9'] },
       { t: '10:45', ttl: 'Bandar Maharani Heritage Walk', d: 'Pre-war shophouses with self-guided audio.', m: ['🚶 1h 30m · Free'], v: true },
       { t: '12:30', ttl: 'Riverside otak-otak family stall', d: 'A verified micro-operator serving Muar for 30 years.', m: ['🍢 1h · RM 10–18'], v: true },
-      { t: '14:40', ttl: 'KTM shuttle back', d: 'Arrive ~16:30 with buffer.', m: ['🚆 1h 40m · RM 9'] },
+      { t: '14:40', ttl: 'KTM shuttle back', d: 'Arrive ~16:30 with buffer.', m: [' 1h 40m · RM 9'] },
     ],
   },
   nature: {
-    title: '🌿 Your 5-hour Gunung Pulai nature morning',
+    title: 'Your 5-hour Gunung Pulai nature morning',
     chips: [['b', '100% spending → rural operators'], ['g', 'Family friendly'], ['p', 'BM & English guide']],
     legs: [
       { t: '08:30', ttl: 'Kulai station pickup by guide Ahmad', d: 'Local guide verified with the Kulai community office.', m: ['🚗 12 min · Included'] },
@@ -741,13 +741,13 @@ const PERSONAS: Record<string, PersonaItin> = {
     ],
   },
   deep: {
-    title: '🌙 Your 2-day Segamat deep dive',
+    title: 'Your 2-day Segamat deep dive',
     chips: [['b', 'RM 135 of RM 190 goes to hosts (71%)'], ['g', '3 operators, 1 trip'], ['p', 'Homestay verified']],
     legs: [
       { t: 'Day 1 · 10:00', ttl: 'Arrive Segamat by ETS', d: 'Check into Ulu Endau Homestay. Host Ibu Ros meets you at the station.', m: ['🛏️ RM 90/night'], v: true },
       { t: 'Day 1 · 14:00', ttl: 'Batik canting workshop', d: 'Hands-on wax painting with kampung lunch included.', m: ['🎨 3h · RM 45'], v: true },
       { t: 'Day 2 · 09:00', ttl: 'Segamat Durian Orchard Trail', d: "Farmer En. Zul's orchard; in-season tasting Nov–Feb.", m: ['🍈 2h · RM 30'], v: true },
-      { t: 'Day 2 · 14:30', ttl: 'ETS Segamat → JB Sentral', d: 'Feedback sent to the district council automatically.', m: ['🚆 · RM 24'] },
+      { t: 'Day 2 · 14:30', ttl: 'ETS Segamat → JB Sentral', d: 'Feedback sent to the district council automatically.', m: [' · RM 24'] },
     ],
   },
 };

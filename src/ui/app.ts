@@ -28,14 +28,14 @@ export function renderOperators(): void {
     const saved = session && session.role === 'public' && JDB.isSaved(session.email, o.id);
     return `
     <div class="ocard">
-      <button class="heart ${saved ? 'saved' : ''}" onclick="JB.toggleHeart('${o.id}', this)">${saved ? '❤️' : '🤍'}</button>
+      <button class="heart ${saved ? 'saved' : ''}" onclick="JB.toggleHeart('${o.id}', this)" aria-label="Save place" aria-pressed="${saved}"><svg class="heart-ic" viewBox="0 0 24 24" width="16" height="16" fill="${saved ? 'var(--johor-red)' : 'none'}" stroke="${saved ? 'var(--johor-red)' : 'var(--muted)'}" stroke-width="2"><path d="M12 21s-7.5-4.9-10-9.3C.5 8 2.5 4.5 6 4.5c2.2 0 3.6 1.2 4.5 2.6h3C14.4 5.7 15.8 4.5 18 4.5c3.5 0 5.5 3.5 4 7.2C19.5 16.1 12 21 12 21z" transform="scale(.95)"/></svg></button>
       <div class="cat" style="color:${o.color}">${o.category}</div>
       <div class="nm">${o.name}<span class="vb">✔ Verified</span>${o.ssm_verified ? '<span class="vb" style="color:var(--acc2)">SSM</span>' : ''}</div>
-      <div class="lc">📍 ${o.location || o.district}${o.rating ? ` · ${o.rating}★ (${o.review_count})` : ''}</div>
+      <div class="lc"> ${o.location || o.district}${o.rating ? ` · ${o.rating}★ (${o.review_count})` : ''}</div>
       <p class="pp">${o.description}</p>
       <div class="ft">
         <span class="pr">${o.price_display}</span>
-        <button class="btn-book" onclick="JB.bookOp('${o.id}')">💬 Book via WhatsApp</button>
+        <button class="btn-book" onclick="JB.bookOp('${o.id}')"> Book via WhatsApp</button>
       </div>
     </div>`;
   }).join('');
@@ -57,8 +57,12 @@ export function toggleHeart(opId: string, btn: HTMLButtonElement): void {
   }
   const nowSaved = JDB.toggleCollectionItem(session.email, opId);
   btn.classList.toggle('saved', nowSaved);
-  btn.textContent = nowSaved ? '❤️' : '🤍';
-  toast(nowSaved ? '🔖 Saved to your collection!' : 'Removed from saved places.');
+  const ic = btn.querySelector('.heart-ic');
+  if (ic) {
+    ic.setAttribute('fill', nowSaved ? 'var(--johor-red)' : 'none');
+    ic.setAttribute('stroke', nowSaved ? 'var(--johor-red)' : 'var(--muted)');
+  }
+  toast(nowSaved ? 'Saved to your collection!' : 'Removed from saved places.');
   updateSavedCount();
 }
 
@@ -104,8 +108,8 @@ export function waPick(txt: string): void {
       operator_id: w.id, visitor_id: 'V-004', time: txt.replace(/(am|pm)/, ':00'),
       pax: 2, amount: op?.price_min ?? 20, channel: 'whatsapp',
     });
-    add('b', `Booked ✅ ${w.name} at ${txt}.\nBooking ID: ${b.id}.\nThe operator confirms via WhatsApp within 1 hour.`, 500);
-    add('b', '💡 100% of this payment reaches the operator — Jelajah Johor takes 0% commission. Terima kasih! 🎉', 1600);
+    add('b', `Booked ${w.name} at ${txt}.\nBooking ID: ${b.id}.\nThe operator confirms via WhatsApp within 1 hour.`, 500);
+    add('b', ' 100% of this payment reaches the operator — Jelajah Johor takes 0% commission. Terima kasih! ', 1600);
   }
 }
 

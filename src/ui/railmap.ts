@@ -80,7 +80,7 @@ function showStationPopup(
     <button class="authx" title="Close">✕</button>
     <div class="stp-name">${s.name}</div>
     <div class="stp-eta">${eta && eta.mins > 0 ? `🚆 ${fmtDuration(eta.mins)} from JB · from RM ${eta.fare}` : '🚆 origin station'}${next ? ` · next train ${next.svc} at ${next.time}` : ''}</div>
-    <div class="stp-gems">✨ ${s.gems}</div>
+    <div class="stp-gems">Highlights: ${s.gems}</div>
     <div class="stp-ops">${here.length
       ? `${here.length} verified operator${here.length > 1 ? 's' : ''} — ${here.slice(0, 2).map(o => o.name).join(', ')}${here.length > 2 ? ` +${here.length - 2} more` : ''}`
       : 'No verified operators here yet'}</div>

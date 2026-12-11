@@ -6,7 +6,7 @@
 <title>Jelajah Johor — Menyusuri Rel, Menyingkap Warisan</title>
 <link rel="icon" type="image/svg+xml" href="public/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="dist/css/jelajah.css">
 </head>
 <body class="light">
@@ -20,9 +20,9 @@
       <button class="lang" id="themeBtn" onclick="toggleTheme()" title="Dark / Light mode">🌙</button>
       <button class="lang" id="langBtn" onclick="toggleLang()">🌐 EN</button>
       <div class="roles" id="roles">
-        <button class="rolebtn on" onclick="setRole('public', this)">🧳 <span data-i18n="rolePublic">Public</span></button>
-        <button class="rolebtn" onclick="guardRole('gov', this)">🏛️ <span data-i18n="roleGov">Government</span></button>
-        <button class="rolebtn" onclick="guardRole('biz', this)">🏪 <span data-i18n="roleBiz">Business</span></button>
+        <button class="rolebtn on" onclick="setRole('public', this)"><span data-i18n="rolePublic">Public</span></button>
+        <button class="rolebtn" onclick="guardRole('gov', this)"><span data-i18n="roleGov">Government</span></button>
+        <button class="rolebtn" onclick="guardRole('biz', this)"><span data-i18n="roleBiz">Business</span></button>
       </div>
       <button class="lang" id="userBtn" onclick="showLogin()" data-i18n="navLogin">Login</button>
     </div>
@@ -30,7 +30,7 @@
     <h1 data-i18n="heroTitle">Menyusuri Rel,<br>Menyingkap <span class="grad">Warisan.</span></h1>
     <p class="sub" data-i18n="heroSub">Every stop tells a story. Discover Johor's <b style="color:var(--gold)">heritage, culture and local flavours</b> through your ETS journey — the first journey designer built around <b style="color:var(--gold)">dwell time</b>, turning free hours between rides into real discoveries along the line.</p>
     <div class="hero-cta">
-      <button class="cta cta-primary" onclick="document.getElementById('nlInput')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('nlInput')?.focus(),600)" data-i18n="heroCta1">✦ Design my journey</button>
+      <button class="cta cta-primary" onclick="document.getElementById('nlInput')?.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>document.getElementById('nlInput')?.focus(),600)" data-i18n="heroCta1">Design my journey</button>
       <a class="cta cta-ghost" href="#sec-ops" data-i18n="heroCta2">Explore the line ↓</a>
     </div>
     <div class="stats">
@@ -44,14 +44,14 @@
     <!-- Johor heritage ticker -->
     <div class="jticker">
       <div class="jtrack" id="jtrack">
-        <span class="jitem"><span class="je">☕</span> <b>Kluang Rail Coffee</b> · sejak 1938</span>
-        <span class="jitem"><span class="je">👑</span> <b>Muar</b> — Bandar Maharani, royal town</span>
-        <span class="jitem"><span class="je">🥭</span> <b>Segamat</b> — durian &amp; agritourism heartland</span>
-        <span class="jitem"><span class="je">🐟</span> <b>Otak-otak Muar</b> — riverside family stalls</span>
-        <span class="jitem"><span class="je">🌊</span> <b>Gunung Pulai</b> — waterfalls &amp; fruit farms</span>
-        <span class="jitem"><span class="je">🧵</span> <b>Batik &amp; Songket</b> — living craft heritage</span>
-        <span class="jitem"><span class="je">🌅</span> <b>Pantai Minyak Beku</b> — Batu Pahat legend</span>
-        <span class="jitem"><span class="je">🚄</span> <b>ETS &amp; RTS Link</b> — Johor's new gateway</span>
+        <span class="jitem"><span class="je">◆</span> <b>Kluang Rail Coffee</b> · sejak 1938</span>
+        <span class="jitem"><span class="je">◆</span> <b>Muar</b> — Bandar Maharani, royal town</span>
+        <span class="jitem"><span class="je">◆</span> <b>Segamat</b> — durian &amp; agritourism heartland</span>
+        <span class="jitem"><span class="je">◆</span> <b>Otak-otak Muar</b> — riverside family stalls</span>
+        <span class="jitem"><span class="je">◆</span> <b>Gunung Pulai</b> — waterfalls &amp; fruit farms</span>
+        <span class="jitem"><span class="je">◆</span> <b>Batik &amp; Songket</b> — living craft heritage</span>
+        <span class="jitem"><span class="je">◆</span> <b>Pantai Minyak Beku</b> — Batu Pahat legend</span>
+        <span class="jitem"><span class="je">◆</span> <b>ETS &amp; RTS Link</b> — Johor's new gateway</span>
       </div>
     </div>
   </header>
@@ -65,7 +65,7 @@
         <div class="track"></div>
         <div class="train" id="train">🚄<span class="wake"></span></div>
       </div>
-      <div style="font-size:12.5px;color:var(--muted)" data-i18n="hintRail">👆 Tap a station to see what's hidden there — the train will take you</div>
+      <div style="font-size:12.5px;color:var(--muted)" data-i18n="hintRail">Tap a station to see what's hidden there — the train will take you</div>
     </div>
   </section>
 
@@ -75,17 +75,17 @@
     <div class="sec-title" style="text-align:center" data-i18n="secTransitT">Plan around the real timetable</div>
     <div class="travel-grid">
       <div class="depboard">
-        <h4><span data-i18n="depTitle">🚆 ETS Departures</span> <span class="live-lbl">● DEMO FEED</span></h4>
+        <h4><span data-i18n="depTitle">ETS Departures</span> <span class="live-lbl">● DEMO FEED</span></h4>
         <div style="font-size:12px; color:var(--muted)" data-i18n="depNote">Real KTM ETS pattern (from DB) · countdowns update every second</div>
         <select id="depStation" onchange="renderDeps()"></select>
         <div id="depList" style="margin-top:8px"></div>
       </div>
       <div class="passport">
-        <h4><span class="jj-logo sm" data-logo></span> <span data-i18n="passTitle">🛂 Jelajah Passport</span> <span class="vb" style="margin-left:auto">Beta</span></h4>
+        <h4><span class="jj-logo sm" data-logo></span> <span data-i18n="passTitle">Jelajah Passport</span> <span class="vb" style="margin-left:auto">Beta</span></h4>
         <div class="ring" id="passRing" style="--p:0"><div class="rv"><b id="passCount">0/7</b><span>STATIONS</span></div></div>
         <div class="stamprow" id="stampRow"></div>
         <div class="ps" id="passMsg" data-i18n="passMsg">Collect a stamp at every station you explore — unlock rural operator discounts at 5 stamps.</div>
-        <button class="qbtn" style="margin-top:12px" onclick="simStamp()" data-i18n="passSim">🧳 Simulate a station visit</button>
+        <button class="qbtn" style="margin-top:12px" onclick="simStamp()" data-i18n="passSim">Simulate a station visit</button>
       </div>
     </div>
   </section>
@@ -116,8 +116,8 @@
         <div class="itin-head">
           <h3 id="itTitle"></h3>
           <div style="display:flex; gap:8px">
-            <button class="sharebtn" onclick="shareItin()">📤 Share</button>
-            <button class="qbtn" onclick="resetChat()">↺ Plan another</button>
+            <button class="sharebtn" onclick="shareItin()">Share</button>
+            <button class="qbtn" onclick="resetChat()">Plan another</button>
           </div>
         </div>
         <div class="chip-row" id="itChips"></div>
@@ -143,7 +143,7 @@
   <!-- LIVE ACTIVITY FEED -->
   <section class="travel-sec">
     <div class="feedwrap">
-      <h4><span data-i18n="feedTitle">⚡ Live on the Line</span> <span class="flive">● SIMULATED</span></h4>
+      <h4><span data-i18n="feedTitle">Live on the Line</span> <span class="flive">● SIMULATED</span></h4>
       <div style="font-size:12px; color:var(--muted)" data-i18n="feedNote">Bookings and passport stamps happening across the corridor right now (simulated stream from DB activity)</div>
       <div class="feed" id="liveFeed"></div>
     </div>
@@ -161,7 +161,7 @@
   </div>
   <section class="dash" id="dash-gov">
     <div class="dash-head">
-      <div class="ic" style="background:rgba(79,140,255,.15); border:1px solid rgba(79,140,255,.4)">🏛️</div>
+      <div class="ic ic-gov">GOV</div>
       <div>
         <h3>Government Command Centre</h3>
         <div class="ds">For Tourism Johor, district councils &amp; agency partners — live visibility of visitor spending distribution</div>
@@ -178,20 +178,20 @@
 
     <div class="dash-grid cols-2">
       <div class="panel">
-        <h4>📍 Spending Distribution by District <span class="rr">share of rural spend</span></h4>
+        <h4>Spending Distribution by District <span class="rr">share of rural spend</span></h4>
         <div id="govDist"></div>
         <div class="insight"><span class="tag">✦ BEYOND AI POLICY INSIGHT</span><br>
           Kluang captures the most rural spending because station-adjacent operators convert walk-ins best. <b>Recommendation:</b> prioritise Segamat &amp; Batu Pahat onboarding — same rail access, only 11% of spend — highest ROI for the next outreach cycle.</div>
       </div>
       <div class="panel bars-wrap">
-        <h4>📈 Monthly Rural Spending Routed (RM '000)</h4>
+        <h4>Monthly Rural Spending Routed (RM '000)</h4>
         <div class="bars" id="govBars"></div>
       </div>
     </div>
 
     <div class="dash-grid cols-2">
       <div class="panel">
-        <h4>🎯 Programme KPIs vs Visit Johor 2027 Targets</h4>
+        <h4>Programme KPIs vs Visit Johor 2027 Targets</h4>
         <div id="govKpi"></div>
         <div class="insight"><span class="tag">✦ BEYOND AI POLICY INSIGHT</span><br>
           RTS Link opening will concentrate arrivals in JB Sentral. <b>Recommendation:</b> pre-onboard 50 operators in Kulai &amp; Kluang before Q2 2027 so the first wave of RTS visitors sees rural options on arrival.</div>
@@ -200,7 +200,7 @@
 
     <div class="dash-grid cols-2">
       <div class="panel" style="grid-column:1/-1">
-        <h4>🧮 Rural Spending Impact Simulator <span class="rr">drag to model adoption</span></h4>
+        <h4>Rural Spending Impact Simulator <span class="rr">drag to model adoption</span></h4>
         <div class="sim-row">
           <span style="font-size:12.5px; color:var(--muted)">Visitor adoption</span>
           <input type="range" id="simRange" min="0" max="100" value="35" oninput="simImpact()">
@@ -217,9 +217,9 @@
 
     <div class="dash-grid cols-2">
       <div class="panel">
-        <h4>🏢 Manage Businesses <span class="rr">add / edit / delete any listing</span></h4>
+        <h4>Manage Businesses <span class="rr">add / edit / delete any listing</span></h4>
         <div style="display:flex; gap:8px; margin-bottom:6px">
-          <button class="btn-line ok" onclick="govAddBiz()">➕ Add business</button>
+          <button class="btn-line ok" onclick="govAddBiz()">Add business</button>
         </div>
         <div class="newopform" id="govNewBiz">
           <div class="afield"><label>Business name</label><input type="text" id="gBizName" placeholder="e.g. Warung Sate Kajang"></div>
@@ -235,7 +235,7 @@
         <div id="govBizList"></div>
       </div>
       <div class="panel">
-        <h4>📄 SSM Verification <span class="rr">Companies Commission docs</span></h4>
+        <h4>SSM Verification <span class="rr">Companies Commission docs</span></h4>
         <div id="govSsmList"></div>
         <div style="font-size:12px; color:var(--muted); margin-top:10px">Owners upload their SSM certificate when registering. GOV verifies the business registration number before the listing earns the <b>SSM-Verified</b> badge — an extra trust layer beyond council checks.</div>
       </div>
@@ -243,7 +243,7 @@
 
     <div class="dash-grid cols-2">
       <div class="panel">
-        <h4>📧 Test Email Accounts <span class="rr">create demo accounts instantly</span></h4>
+        <h4>Demo Account Management <span class="rr">create demo accounts instantly</span></h4>
         <div style="display:flex; gap:8px; flex-wrap:wrap">
           <input type="text" id="teEmail" placeholder="e.g. test.owner@johor.my" style="flex:1; min-width:180px; padding:10px 13px; border-radius:10px; border:1.5px solid var(--line); background:var(--card2); color:var(--ink); font-family:inherit; font-size:13px">
           <select id="teRole" style="padding:10px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--card2); color:var(--ink); font-family:inherit; font-size:13px">
@@ -255,7 +255,7 @@
         <div style="font-size:11.5px; color:var(--muted); margin-top:8px">Created accounts are active immediately.</div>
       </div>
       <div class="panel">
-        <h4>🛡️ Operator Verification Queue <span class="rr">district council review</span></h4>
+        <h4>Operator Verification Queue <span class="rr">district council review</span></h4>
         <div id="govQueue"></div>
         <div style="font-size:12px; color:var(--muted); margin-top:10px">AI pre-screens listings (photo check, price sanity, duplicate detection) — councils only confirm. Average review time: <b style="color:var(--green)">1.2 days</b>.</div>
       </div>
@@ -263,7 +263,7 @@
 
     <div class="dash-grid cols-2">
       <div class="panel" style="grid-column:1/-1">
-        <h4>📊 Visitor Insights <span class="rr">for tourism agencies &amp; councils · sample pilot data</span></h4>
+        <h4>Visitor Insights <span class="rr">for tourism agencies &amp; councils · sample pilot data</span></h4>
         <div class="dash-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); margin:0 0 14px">
           <div class="panel" style="padding:14px"><div style="font-size:11.5px; color:var(--muted)">Plans made this month</div><div style="font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:800; color:var(--maroon)" id="insPlans">1,240</div></div>
           <div class="panel" style="padding:14px"><div style="font-size:11.5px; color:var(--muted)">Operators listed &amp; verified</div><div style="font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:800; color:var(--gold)" id="insOps">30</div></div>
@@ -296,12 +296,12 @@
   </div>
   <section class="dash" id="dash-biz">
     <div class="dash-head">
-      <div class="ic" style="background:rgba(251,191,36,.15); border:1px solid rgba(251,191,36,.4)">🏪</div>
+      <div class="ic ic-biz">BIZ</div>
       <div>
         <h3>Business Owner Studio</h3>
         <div class="ds">Your listing, bookings and income — managed entirely through WhatsApp, zero fees</div>
       </div>
-      <button class="btn-line" style="margin-left:auto" onclick="openWa(1)">💬 Open WhatsApp Assistant</button>
+      <button class="btn-line" style="margin-left:auto" onclick="openWa(1)">WhatsApp Assistant</button>
     </div>
 
     <div class="dash-grid cols-4">
@@ -313,7 +313,7 @@
 
     <div class="dash-grid cols-2">
       <div class="panel">
-        <h4>🏪 Your Listing <span class="rr">the only "website" you need</span></h4>
+        <h4>Your Listing <span class="rr">the only "website" you need</span></h4>
         <div class="listing-card">
           <div class="thumb">🍛</div>
           <div class="meta">
@@ -328,33 +328,33 @@
         <div class="insight"><span class="tag">✦ BEYOND AI COACH</span><br>
           Listings with 4+ photos get <b>3.1× more bookings</b>. Visitors from JB most often book you on <b>Saturdays, 12–2pm</b>. Consider a "weekend set" price — I can draft it for you in WhatsApp.</div>
         <div style="display:flex; gap:9px; margin-top:13px; flex-wrap:wrap">
-          <button class="btn-line" onclick="openWa(1)">✏️ Edit via WhatsApp</button>
-          <button class="btn-line" onclick="openWa(1)">📸 Add photos</button>
-          <button class="btn-line" onclick="openWa(1)">📊 My stats</button>
+          <button class="btn-line" onclick="openWa(1)">Edit via WhatsApp</button>
+          <button class="btn-line" onclick="openWa(1)">Add photos</button>
+          <button class="btn-line" onclick="openWa(1)">My stats</button>
         </div>
       </div>
       <div class="panel">
-        <h4>🔔 Recent Bookings</h4>
+        <h4>Recent Bookings</h4>
         <div id="bizBookings"></div>
       </div>
     </div>
 
     <div class="dash-grid cols-2">
       <div class="panel">
-        <h4>💵 Payouts &amp; Income</h4>
+        <h4>Payouts &amp; Income</h4>
         <div id="bizPayouts"></div>
         <div style="font-size:12px; color:var(--muted); margin-top:10px">Paid instantly to your bank account via QR / FPX. No commission, no subscription — <b style="color:var(--gold)">100% of every booking is yours</b>.</div>
       </div>
       <div class="panel bars-wrap">
-        <h4>📈 Your Bookings This Week</h4>
+        <h4>Your Bookings This Week</h4>
         <div class="bars" id="bizBars"></div>
       </div>
     </div>
 
     <div class="dash-grid cols-2">
       <div class="panel">
-        <h4>🏪 My Listings <span class="rr">publish / edit / delete</span></h4>
-        <button class="btn-line ok" onclick="bizNewForm()">➕ Add new listing</button>
+        <h4>My Listings <span class="rr">publish / edit / delete</span></h4>
+        <button class="btn-line ok" onclick="bizNewForm()">Add new listing</button>
         <div class="newopform" id="bizNewForm">
           <div class="afield"><label>Business name</label><input type="text" id="bNfName" placeholder="e.g. Kedai Kuih Mak Chah"></div>
           <div class="two">
@@ -370,7 +370,7 @@
         <div id="bizListings" style="margin-top:10px"></div>
       </div>
       <div class="panel">
-        <h4>📄 SSM Registration <span class="rr">verify your business</span></h4>
+        <h4>SSM Registration <span class="rr">verify your business</span></h4>
         <div id="bizSsmList"></div>
         <label class="uploadzone">
           📤 Upload SSM certificate (PDF / image)<br>
@@ -387,7 +387,7 @@
     <div class="sec-tag" style="text-align:center" data-i18n="secMkt">The Marketplace</div>
     <div class="sec-title" style="text-align:center" data-i18n="secMktT">Hidden gems, now visible</div>
     <div class="searchbar">
-      <input type="text" id="opSearch" placeholder="🔍 Search places — e.g. coffee, durian, waterfall, batik…" data-i18n-ph="searchPh" oninput="renderOperators()">
+      <input type="text" id="opSearch" placeholder="Search places — coffee, durian, waterfall, batik…" data-i18n-ph="searchPh" oninput="renderOperators()">
       <select id="opCat" onchange="renderOperators()">
         <option value="" data-i18n="allCats">All categories</option><option>Food</option><option>Nature</option><option>Culture</option><option>Family</option>
       </select>
@@ -395,7 +395,7 @@
         <option value="" data-i18n="allDists">All districts</option><option>Johor Bahru</option><option>Kulai</option><option>Kluang</option>
         <option>Batu Pahat</option><option>Muar</option><option>Segamat</option>
       </select>
-      <button class="btn-line" id="savedBtn" onclick="toggleSaved()"><span data-i18n="mySaved">🔖 My Saved</span> (<span id="savedCount">0</span>)</button>
+      <button class="btn-line" id="savedBtn" onclick="toggleSaved()"><span data-i18n="mySaved">My Saved</span> (<span id="savedCount">0</span>)</button>
     </div>
     <div class="savedpanel" id="savedPanel"></div>
     <div class="ogrid" id="ogrid"></div>
@@ -486,7 +486,7 @@
 <div class="ovl" id="ovl">
   <div class="phone">
     <div class="ph-head">
-      <div class="av">👑</div>
+      <div class="av" data-logo></div>
       <div><div class="nm" id="phName">Jelajah Johor Assistant</div><div class="st">online · replies instantly</div></div>
       <button class="x" onclick="closeWa()">✕</button>
     </div>

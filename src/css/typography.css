@@ -1,0 +1,126 @@
+/* ============================================================
+   JELAJAH JOHOR — TYPOGRAPHY & DESIGN SYSTEM  (v5)
+   Fonts: DM Serif Display (editorial headings, storytelling)
+          Manrope (body, UI, data — includes tabular numerals)
+   Principles: generous whitespace, restrained decoration,
+   consistent radii and hierarchy, no emoji interface icons.
+   ============================================================ */
+
+/* ---------- base typography ---------- */
+body{
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.65;
+  letter-spacing:.1px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1, h2, h3, .sec-title, .stat .n, .kpi .big, .icard .big, .stp-name, .ring .rv b,
+.sharecard h4, .opdetail h3, .authcard h3, .dash-head h3, .itin-head h3{
+  font-family:var(--font-display);
+  font-weight:400;              /* DM Serif Display only has 400 */
+  letter-spacing:.2px;
+  line-height:1.15;
+}
+h1{font-size:clamp(34px, 5vw, 56px)}
+.sec-title{font-size:clamp(24px, 3vw, 34px)}
+.dash-head h3{font-size:26px}
+.authcard h3{font-size:24px}
+.opdetail h3{font-size:21px}
+.itin-head h3{font-size:22px}
+
+/* tabular numerals everywhere numbers align or count */
+.stat .n, .kpi .big, .icard .big, .deprow .dt, .deprow .cd, .ring .rv b,
+.leg .time, .pw-stop .pt, .sim-val, .sim-out b, .odstat b, .trow .dv, .trow .dl,
+.bars .b .v, .bk .amt, .ocard .pr, .listing-card .mn, .insight, .big, .rv{
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:'tnum';
+}
+
+/* micro-typography */
+.sec-tag{font-size:11px; letter-spacing:3.5px; font-weight:700}
+.sub{font-size:16.5px; line-height:1.7; max-width:640px}
+.muted, .ms, .lc, .cap, .ds, .dsc{letter-spacing:.1px}
+.panel h4, .depboard h4, .passport h4, .feedwrap h4{
+  font-size:13.5px; font-weight:700; letter-spacing:.3px;
+  text-transform:none; font-family:var(--font-body);
+}
+.afield label{font-size:10.5px; letter-spacing:1.2px}
+button, .btn-line, .btn-primary, .cta, .qbtn, .rolebtn, .nlchip{
+  font-family:var(--font-body); letter-spacing:.2px;
+}
+
+/* ---------- layout: wider editorial container ---------- */
+.wrap{max-width:1160px; padding:0 28px}
+@media(max-width:640px){ .wrap{padding:0 18px} }
+
+/* ---------- component system refinements ---------- */
+/* cards: calmer radii, hairline borders, restrained hover */
+.stat, .rail, .ai-card, .icard, .ocard, .panel, .leg, .depboard, .passport,
+.feedwrap, .authcard, .opdetail, .corridor{
+  border-radius:14px;
+}
+.ocard, .panel, .icard{transition:transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med)}
+.ocard:hover, .panel:hover{transform:translateY(-3px); box-shadow:var(--shadow-hover)}
+body.light .stat, body.light .ai-card, body.light .icard, body.light .ocard,
+body.light .panel, body.light .leg, body.light .roles, body.light .depboard,
+body.light .passport, body.light .feedwrap{
+  box-shadow:0 1px 2px rgba(89,68,55,.06), 0 6px 18px rgba(89,68,55,.07);
+}
+
+/* buttons: consistent pill system, no shadows on quiet buttons */
+.btn-line{border-radius:9px; font-weight:600; padding:9px 15px; box-shadow:none}
+.btn-line:hover{background:var(--card2)}
+.btn-primary{border-radius:11px; font-weight:700}
+.btn-mini{border-radius:8px}
+.btn-book{border-radius:9px; font-weight:700}
+.cta{letter-spacing:.3px}
+.cta .je, button .je{display:none}
+
+/* dash-head icon chips: typographic, not emoji */
+.dash-head .ic{
+  font-family:var(--font-body); font-size:12px; font-weight:800; letter-spacing:1.5px;
+  background:rgba(20,43,70,.08); border:1.5px solid var(--line-strong);
+  color:var(--johor-navy);
+}
+.dash-head .ic.ic-biz{background:rgba(53,79,62,.08); color:var(--forest-green)}
+body.night .dash-head .ic{color:var(--gold-bright); background:rgba(184,154,94,.1)}
+body.night .dash-head .ic.ic-biz{color:var(--green)}
+
+/* heritage ticker: diamond separators instead of emoji */
+.jitem .je{color:var(--gold); font-size:9px; line-height:1}
+
+/* train marker: crisp SVG-style glyph */
+.train{font-size:24px}
+
+/* forms */
+.afield input, .afield select, .searchbar input[type=text], .searchbar select,
+.nlbox input, .addr select, .addr input, .newcol input, select{
+  border-radius:10px; font-family:var(--font-body);
+}
+.afield input::placeholder, .searchbar input::placeholder{color:var(--muted); opacity:.8}
+
+/* tables & rows: calmer separators */
+.trow, .vrow, .bk, .deprow, .lr-row, .ssm-row, .rvrow, .emrow, .pw-stop{
+  border-bottom-color:var(--line);
+  padding:12px 0;
+}
+
+/* empty states */
+#noResults{font-family:var(--font-body); font-style:normal; font-size:14px}
+#noResults::before{content:'— '; color:var(--gold)}
+
+/* modals */
+.authcard{padding:32px 30px}
+.opdetail{padding:28px}
+
+/* toast */
+.toastcopy{border-radius:11px; font-family:var(--font-body)}
+
+/* reduce oversized rounded corners */
+.roles{border-radius:999px}
+.h-badge{border-radius:999px}
+
+/* SVG heart button styling */
+.heart .heart-ic{transition:transform var(--t-fast)}
+.heart:hover .heart-ic{transform:scale(1.15)}

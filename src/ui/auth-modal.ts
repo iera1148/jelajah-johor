@@ -81,8 +81,8 @@ export function doRegister(): void {
   const ok = document.getElementById('regOk');
   if (ok) {
     ok.innerHTML = currentLang() === 'bm'
-      ? t('okReg', '✅ Pendaftaran dihantar!')
-      : '✅ <b>Registration submitted!</b> Your listing is now in the district council verification queue and goes live only after approval — you\'ll be notified via WhatsApp.<br><br>Switch to the <b>🏛️ Government</b> role to approve your own listing in the verification queue!';
+      ? t('okReg', ' Pendaftaran dihantar!')
+      : '<b>Registration submitted!</b> Your listing is now in the district council verification queue and goes live only after approval — you\'ll be notified via WhatsApp.<br><br>Switch to the <b> Government</b> role to approve your own listing in the verification queue!';
     ok.style.display = 'block';
   }
   void reg;
@@ -158,15 +158,15 @@ export function waPickAssistant(txt: string): void {
       operator_id: w.id, visitor_id: 'V-004', time: txt.replace(/(am|pm)/, ':00'),
       pax: 2, amount: op?.price_min ?? 20, channel: 'whatsapp',
     });
-    m2('b', `Booked ✅ ${w.name} at ${txt}.\nBooking ID: ${b.id}.\nThe operator confirms via WhatsApp within 1 hour.`, 600);
-    m2('b', '💡 100% of this payment reaches the operator — Jelajah Johor takes 0% commission. Terima kasih! 🎉', 1700);
+    m2('b', `Booked ${w.name} at ${txt}.\nBooking ID: ${b.id}.\nThe operator confirms via WhatsApp within 1 hour.`, 600);
+    m2('b', ' 100% of this payment reaches the operator — Jelajah Johor takes 0% commission. Terima kasih! ', 1700);
   } else {
     const bm = txt === 'Bahasa Melayu';
     m2('b', bm ? 'Bagus! Soalan 1: Apakah aktiviti anda?' : "Great! Q1: What's your activity?", 600);
     m2('b', bm ? 'Soalan 2: Harga dan waktu operasi?' : 'Q2: Price range & opening hours?', 1500);
     m2('b', bm
-      ? `✅ Siap! Senarai anda dijana automatik:\n\n• ${w.name}\n• ${w.price}\n• ${w.loc}\n• Status: Pengesahan majlis daerah (1–2 hari)\n\nAnda kini kelihatan kepada pelawat di seluruh laluan ETS. Kos: RM0 🎉`
-      : `✅ Done! Your listing is auto-generated:\n\n• ${w.name}\n• ${w.price}\n• ${w.loc}\n• Status: District council verification (1–2 days)\n\nYou're now visible to visitors along the whole ETS line. Cost: RM0 🎉`, 2700);
+      ? ` Siap! Senarai anda dijana automatik:\n\n• ${w.name}\n• ${w.price}\n• ${w.loc}\n• Status: Pengesahan majlis daerah (1–2 hari)\n\nAnda kini kelihatan kepada pelawat di seluruh laluan ETS. Kos: RM0 `
+      : ` Done! Your listing is auto-generated:\n\n• ${w.name}\n• ${w.price}\n• ${w.loc}\n• Status: District council verification (1–2 days)\n\nYou're now visible to visitors along the whole ETS line. Cost: RM0 `, 2700);
     waTimers.push(setTimeout(() => {
       qrow.innerHTML = '<button class="q2" onclick="JB.waPickAssistant(\'Book this operator\')">Book this operator</button>';
     }, 3400));
@@ -191,5 +191,5 @@ export function shareItin(): void {
   const text = `${title} — ${stops.join(' → ')} · Plan yours with #JelajahJohor`;
   navigator.clipboard?.writeText(text)
     .then(() => toast('🔗 Itinerary copied — paste it anywhere!'))
-    .catch(() => toast('Share: ' + text.slice(0, 70) + '…'));
+    .catch(() => toast('Share: '+ text.slice(0, 70) + '…'));
 }

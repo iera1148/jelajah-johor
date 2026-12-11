@@ -28,7 +28,7 @@ export function bizSaveListing(): void {
     if (node) node.value = '';
   }
   document.getElementById('bizNewForm')?.classList.remove('show');
-  toast('🏪 Listing published! It is now live in the marketplace.');
+  toast(' Listing published! It is now live in the marketplace.');
   renderBiz();
   (window as any).JB?.renderOperators?.();
 }
