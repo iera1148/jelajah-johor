@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelajah Johor — Every stop has a story</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site"><div class="container hd">
+  <a class="brand" href="#home"><img src="logo.png" alt="Jelajah Johor"><span>Jelajah Johor</span></a>
+  <nav class="main" id="nav">
+    <a href="#home" data-route="home">Home</a>
+    <a href="#explore" data-route="explore">Explore Johor</a>
+    <a href="#journey" data-route="journey">ETS Journey</a>
+    <a href="#experiences" data-route="experiences">Experiences</a>
+    <a href="#trips" data-route="trips">My Trips</a>
+  </nav>
+  <div class="hd-actions">
+    <button class="icon" id="langBtn" onclick="App.toggleLang()">EN</button>
+    <button class="icon" id="themeBtn" onclick="App.toggleTheme()" title="Theme">◐</button>
+    <button class="btn btn-dark" id="accountBtn" onclick="App.account()">Login</button>
+    <button class="hamb" onclick="document.getElementById('mmenu').classList.toggle('open')">☰</button>
+  </div>
+</div>
+<div class="mmenu" id="mmenu">
+  <a href="#home">Home</a><a href="#explore">Explore Johor</a><a href="#journey">ETS Journey</a>
+  <a href="#experiences">Experiences</a><a href="#trips">My Trips</a>
+</div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site"><div class="container">
+  <div class="cols">
+    <div><img src="logo.png" alt=""><div style="font-size:13.5px;line-height:1.7;max-width:300px">A tourism discovery ecosystem connecting visitors with local leisure and educational experiences along Johor's ETS line.</div>
+    <div class="note">Demonstration prototype: operators, departures and statistics shown use seeded demo data. Not an official Tourism Johor product and not endorsed by any government agency.</div></div>
+    <div><h5>Explore</h5><a href="#explore">ETS Explorer</a><a href="#experiences">Experiences</a><a href="#explore">Route guide</a></div>
+    <div><h5>Plan</h5><a href="#journey">Journey designer</a><a href="#trips">Departures</a><a href="#trips">Jelajah Passport</a></div>
+    <div><h5>Participate</h5><a href="#" onclick="App.registerBiz(); return false">List your business</a><a href="#" onclick="App.portal('biz'); return false">Partner Studio</a><a href="#" onclick="App.portal('gov'); return false">Government portal</a></div>
+  </div>
+  <div class="base">© 2026 Jelajah Johor · Future Ready Johor Innovation Challenge prototype</div>
+</div></footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

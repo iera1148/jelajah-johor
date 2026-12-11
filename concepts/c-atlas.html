@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept C — Atlas · Jelajah Johor</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* CONCEPT C — "ATLAS"
+   Light geographic wayfinding theme: warm stone canvas, soft-green
+   landscape tones, tile-grid town atlas, Fraunces serif with warmth.
+   Feels like a beautifully printed travel atlas brought to life. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',system-ui,sans-serif;background:#EDEAE4;color:#252A30;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+.container{max-width:1200px;margin:0 auto;padding:0 28px}
+@media(max-width:640px){.container{padding:0 20px}}
+
+header{position:sticky;top:0;background:#EDEAE4EE;border-bottom:1px solid #dcd8cf;z-index:50;backdrop-filter:blur(8px)}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:66px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;justify-self:start}
+.brand img{height:32px}
+.brand b{font-weight:800;font-size:15.5px;color:#142B46}
+nav{display:flex;gap:4px;justify-self:center}
+nav a{color:#5f6a5e;text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 13px;border-radius:99px;transition:.15s}
+nav a:hover{color:#142B46}
+nav a.on{background:#142B46;color:#fff}
+.hd-actions{justify-self:end;display:flex;gap:8px;align-items:center}
+.icon{width:34px;height:34px;border-radius:99px;border:1px solid #cfcabf;background:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#142B46}
+.btn{border:none;border-radius:99px;padding:10px 20px;font-weight:700;font-size:13.5px}
+.btn-navy{background:#142B46;color:#fff}
+.btn-green{background:#354F3E;color:#fff}
+.btn-green:hover{background:#2a4032}
+.btn-white{background:#fff;color:#142B46;border:1.5px solid #cfcabf}
+@media(max-width:1080px){nav{display:none}}
+
+/* hero: split editorial — left text on stone, right full-height photo */
+.hero{padding:0}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px 48px 64px 0}
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase;color:#7D2535;margin-bottom:16px}
+.hero-copy h1{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(36px,4.4vw,58px);line-height:1.08;color:#142B46;letter-spacing:-.5px}
+.hero-copy p{color:#5f6a5e;margin:20px 0 28px;max-width:440px;line-height:1.7;font-size:16px}
+.hero-copy .actions{display:flex;gap:10px}
+.hero-copy .btn{padding:13px 26px}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-photo .plate{
+  position:absolute;left:32px;bottom:32px;background:#fff;border-radius:12px;padding:16px 20px;
+  box-shadow:0 10px 30px rgba(20,40,60,.18);display:flex;gap:18px;align-items:center;
+}
+.plate b{font-family:'Fraunces',serif;font-size:20px;color:#142B46}
+.plate span{font-size:12px;color:#5f6a5e;display:block}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-copy{padding:44px 28px}.hero-photo img{height:320px}}
+
+/* ATLAS: the town tile board */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;gap:20px}
+.sec-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,3vw,36px);color:#142B46;letter-spacing:-.3px}
+.sec-head .sub{color:#5f6a5e;margin-top:6px;max-width:420px}
+.atlas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.town{
+  position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1/1.06;cursor:pointer;
+  background:linear-gradient(160deg,#c9d4c2,#9db29a);border:1px solid #d4cfc4;transition:.2s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;
+}
+.town:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,43,70,.16)}
+.town.sel{outline:3px solid #7D2535;outline-offset:2px}
+.town .no{position:absolute;top:14px;left:14px;font-family:'Fraunces',serif;font-size:15px;color:rgba(255,255,255,.85)}
+.town b{font-family:'Fraunces',serif;font-weight:500;font-size:22px;line-height:1.1}
+.town span{font-size:11.5px;opacity:.85}
+.town .glyph{position:absolute;top:44px;left:16px;font-size:26px;opacity:.9}
+.town:nth-child(2){background:linear-gradient(160deg,#d6cdbb,#b0a488)}
+.town:nth-child(3){background:linear-gradient(160deg,#b8c8ce,#8aa3ad)}
+.town:nth-child(4){background:linear-gradient(160deg,#cfc0b2,#a5968a)}
+.town:nth-child(5){background:linear-gradient(160deg,#c2ccc6,#93a29a)}
+.town:nth-child(6){background:linear-gradient(160deg,#cdc4b3,#9e9280)}
+.town:nth-child(7){background:linear-gradient(160deg,#c4b8c6,#948a9c)}
+@media(max-width:1000px){.atlas{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.atlas{grid-template-columns:repeat(2,1fr)}}
+
+/* destination detail: paper card below atlas */
+.dest{
+  margin-top:14px;background:#fff;border-radius:14px;border:1px solid #dcd8cf;padding:28px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;
+}
+.dest .stamp{
+  width:84px;height:84px;border-radius:50%;background:#f7f3ea;border:2px dashed #b89a5e;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  color:#7D2535;flex-shrink:0;
+}
+.dest .stamp b{font-family:'Fraunces',serif;font-size:13px}
+.dest .stamp span{font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.dest .inf h3{font-family:'Fraunces',serif;font-weight:500;font-size:26px;color:#142B46}
+.dest .inf .meta{font-size:12.5px;color:#5f6a5e;margin:4px 0 10px}
+.dest .inf p{font-size:14px;color:#3d434b;line-height:1.65;max-width:520px}
+.dest .acts{display:flex;flex-direction:column;gap:8px}
+.dest .acts .btn{padding:11px 22px;font-size:13px;white-space:nowrap}
+@media(max-width:900px){.dest{grid-template-columns:1fr}.dest .acts{flex-direction:row;flex-wrap:wrap}}
+
+/* experiences: horizontal editorial rows with photo left */
+.xrow{display:grid;grid-template-columns:220px 1fr auto;gap:24px;background:#fff;border:1px solid #dcd8cf;border-radius:14px;overflow:hidden;margin-bottom:14px;align-items:stretch}
+.xrow .ph{min-height:150px;background:linear-gradient(135deg,#b8c8ce,#8aa3ad)}
+.xrow:nth-child(2) .ph{background:linear-gradient(135deg,#d6cdbb,#b0a488)}
+.xrow:nth-child(3) .ph{background:linear-gradient(135deg,#c2ccc6,#93a29a)}
+.xrow .body{padding:22px 0;display:flex;flex-direction:column;justify-content:center}
+.xrow .cat{font-size:10.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#7D2535}
+.xrow h3{font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:#142B46;margin:6px 0}
+.xrow p{font-size:13.5px;color:#5f6a5e;max-width:520px}
+.xrow .side{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:10px;padding-right:26px}
+.xrow .price{font-weight:800;color:#142B46;font-size:16px}
+@media(max-width:900px){.xrow{grid-template-columns:1fr}.xrow .ph{min-height:140px}.xrow .side{align-items:flex-start;padding:0 22px 22px}}
+
+/* journey planner band */
+.planner{background:#142B46;border-radius:18px;color:#fff;padding:52px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.planner h2{font-family:'Fraunces',serif;font-weight:500;font-size:32px;line-height:1.15;margin-bottom:14px}
+.planner p{color:#b9c6d8;line-height:1.7;margin-bottom:26px;font-size:15px}
+.planner .btn-white{background:#fff;border:none;color:#142B46;padding:13px 26px}
+.planner-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:28px}
+.planner-card .row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.planner-card .row:last-child{border:none}
+.planner-card .t{font-family:'Fraunces',serif;color:#e8c88a;width:64px;font-size:16px}
+.planner-card b{display:block}
+.planner-card span{font-size:12px;color:#b9c6d8}
+@media(max-width:900px){.planner{grid-template-columns:1fr;padding:32px}}
+
+footer{background:#142B46;color:#b9c6d8;margin-top:64px;padding:52px 0 0}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px}
+footer img{height:30px;margin-bottom:12px}
+footer h5{color:#fff;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:12px}
+footer a{display:block;color:#b9c6d8;text-decoration:none;font-size:13.5px;padding:4px 0}
+footer a:hover{color:#fff}
+footer .base{border-top:1px solid rgba(255,255,255,.12);padding:16px 0;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="container hd">
+  <div class="brand"><img src="logo.png" alt=""><b>Jelajah Johor</b></div>
+  <nav><a class="on" href="#">Home</a><a href="#">Explore Johor</a><a href="#">ETS Journey</a><a href="#">Experiences</a><a href="#">My Trips</a></nav>
+  <div class="hd-actions"><button class="icon">EN</button><button class="icon">◐</button><button class="btn btn-navy">Login</button></div>
+</div></header>
+
+<section class="hero"><div class="container hero-grid">
+  <div class="hero-copy">
+    <div class="kicker">Jelajah Johor · Discover by dwell time</div>
+    <h1>Every stop has a story.</h1>
+    <p>Seven towns along one railway line — each with local food, heritage crafts and experiences run by the people who live there. Tell us how long you have; we'll tell you where to go.</p>
+    <div class="actions">
+      <button class="btn btn-green">Explore the atlas</button>
+      <button class="btn btn-white">Plan my journey</button>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="hero.jpg" alt="Johor at golden hour">
+    <div class="plate"><b>7 towns</b><span>one ETS line<br>JB Sentral → Gemas</span></div>
+  </div>
+</div></section>
+
+<section><div class="container">
+  <div class="sec-head">
+    <div><h2>The Johor Atlas</h2><div class="sub">Tap a town to read its story. Every destination is reachable by ETS.</div></div>
+  </div>
+  <div class="atlas">
+    <div class="town sel"><span class="no">01</span><span class="glyph">🏙️</span><b>JB Sentral</b><span>Gateway · RTS + ETS</span></div>
+    <div class="town"><span class="no">02</span><span class="glyph">🌿</span><b>Kulai</b><span>Waterfalls · farms</span></div>
+    <div class="town"><span class="no">03</span><span class="glyph">☕</span><b>Kluang</b><span>Rail coffee town</span></div>
+    <div class="town"><span class="no">04</span><span class="glyph">🌊</span><b>Batu Pahat</b><span>Coastal legends</span></div>
+    <div class="town"><span class="no">05</span><span class="glyph">👑</span><b>Muar</b><span>Royal heritage</span></div>
+    <div class="town"><span class="no">06</span><span class="glyph">🥭</span><b>Segamat</b><span>Durian heartland</span></div>
+    <div class="town"><span class="no">07</span><span class="glyph">🚉</span><b>Gemas</b><span>Line junction</span></div>
+  </div>
+  <div class="dest">
+    <div class="stamp"><b>KLUANG</b><span>stamp 03/07</span></div>
+    <div class="inf">
+      <h3>Kluang</h3>
+      <div class="meta">Kluang district · 1h 35m from JB Sentral · from RM 44 · next train 07:50</div>
+      <p>Home of the legendary Rail Coffee (since 1938), organic farms and quiet kampung streets. Compact enough for a half-day wander between trains — coffee rituals, lakam cuisine and pick-your-own vegetables.</p>
+    </div>
+    <div class="acts">
+      <button class="btn btn-green">Plan a visit</button>
+      <button class="btn btn-white">3 places nearby</button>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="container">
+  <div class="sec-head">
+    <div><h2>Experiences worth the stop</h2><div class="sub">Leisure and educational activities hosted by small local operators.</div></div>
+  </div>
+  <div class="xrow">
+    <div class="ph"></div>
+    <div class="body"><div class="cat">Educational · Craft</div><h3>Batik Canting Workshop</h3><p>Hands-on batik with village host Ibu Ros in Ulu Endau, Segamat — plus a kampung lunch. 18 km from the station, half-day.</p></div>
+    <div class="side"><span class="price">RM 45–90</span><button class="btn btn-green">View experience</button></div>
+  </div>
+  <div class="xrow">
+    <div class="ph"></div>
+    <div class="body"><div class="cat">Leisure · Food</div><h3>The 1938 Rail Coffee Ritual</h3><p>Floor-seated coffee, toast and half-boiled eggs metres from Kluang station. Where every ETS journey should begin.</p></div>
+    <div class="side"><span class="price">RM 8–15</span><button class="btn btn-green">View experience</button></div>
+  </div>
+  <div class="xrow">
+    <div class="ph"></div>
+    <div class="body"><div class="cat">Educational · Farm</div><h3>Zenxin Organic Park</h3><p>Walk organic farm rows and pick your own vegetables in Kluang — gentle, educational, family-friendly.</p></div>
+    <div class="side"><span class="price">RM 5 entry</span><button class="btn btn-green">View experience</button></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="container">
+  <div class="planner">
+    <div>
+      <div class="kicker" style="color:#e8c88a">AI Dwell-Time Journey Designer</div>
+      <h2>Two hours before your next train? There's time for a story.</h2>
+      <p>Our planner knows the timetable, walking distances and each operator's pace. It builds a journey that fits the hours you have — and always returns you on time.</p>
+      <button class="btn btn-white">Plan my journey</button>
+    </div>
+    <div class="planner-card">
+      <div class="row"><span class="t">09:10</span><div><b>Kluang Rail Coffee</b><span>RM 8 · at the station</span></div></div>
+      <div class="row"><span class="t">10:45</span><div><b>Warung Kak Pah — Lakam</b><span>RM 12 · 2.1 km</span></div></div>
+      <div class="row"><span class="t">12:20</span><div><b>Zenxin Organic Park</b><span>RM 5 · 6 km, pickup</span></div></div>
+      <div class="row"><span class="t">12:55</span><div><b>Back at Kluang station</b><span>return buffer included</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="container">
+  <div class="cols">
+    <div><img src="logo.png" alt="">A tourism atlas for Johor's railway line — connecting visitors with the local operators mainstream platforms forget.</div>
+    <div><h5>Explore</h5><a href="#">The atlas</a><a href="#">Experiences</a><a href="#">Operators</a></div>
+    <div><h5>Plan</h5><a href="#">Journey designer</a><a href="#">Departures</a><a href="#">My trips</a></div>
+    <div><h5>Participate</h5><a href="#">List your business</a><a href="#">Partner studio</a></div>
+  </div>
+  <div class="base">© 2026 Jelajah Johor · prototype with demonstration data</div>
+</div></footer>
+</body>
+</html>
